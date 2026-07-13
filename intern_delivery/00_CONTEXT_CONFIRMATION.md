@@ -2,11 +2,11 @@
 
 ## Status
 
-`CORRECTION_REVIEW_PENDING — DO NOT LAUNCH`
+`LANE_LAUNCH_APPROVED — PLANNING_ONLY`
 
 Execution posture: `PLANNING_ONLY`
 
-This record reflects the repository and workspace state verified on 2026-07-13 after Mark reviewed the initial setup. It does not authorize production implementation, a Factory run, lane launch, or merge.
+This record reflects the repository and workspace state verified on 2026-07-13 after correction PR #6 merged and Jack relayed Mark's approval decisions. It authorizes PORTAL-A/B/C planning-lane work only. It does not authorize production implementation, a Factory run, or merge.
 
 ## Repository and Source Confirmation
 
@@ -14,11 +14,11 @@ This record reflects the repository and workspace state verified on 2026-07-13 a
 |---|---|
 | Target repository | `https://github.com/jburton121/Factory-Portal.git` |
 | Default branch | `main` |
-| Current correction branch base | `a7b5fad2d327518c4e6eecebad2ab2c02cea8746` |
-| Base provenance | Merge commit for PR #5 |
+| Approved common lane base | `3c6aea4fa6e3fc8c07e51cfef227a9d5e3664b43` |
+| Base provenance | Merge commit for correction PR #6 |
 | Correction branch | `codex/factory-portal-review-corrections` |
-| Draft correction PR | `https://github.com/jburton121/Factory-Portal/pull/6` |
-| Proposed lane base | Exact `main` merge SHA produced by the Mark-approved correction PR; not known until that PR is merged |
+| Correction PR | `https://github.com/jburton121/Factory-Portal/pull/6` — merged |
+| Lane launch decision | Approved for PORTAL-A/B/C planning; relayed by Jack on 2026-07-13 |
 | Canonical process repository | `https://github.com/EduardoRemedios/factory-starter-kit.git` |
 | Pinned process commit | `06646d789c82cff25cb0acd45372d85274d21750` |
 | Process version description | `v0.1.0-59-g06646d7` |
@@ -26,25 +26,25 @@ This record reflects the repository and workspace state verified on 2026-07-13 a
 
 ## Repository History and GitHub State
 
-- Issues #1–#4 exist, are open, and were refreshed on 2026-07-13 to show correction review pending and all lanes not launched.
+- Issues #1–#4 exist, are open, and were refreshed on 2026-07-13 to show launch approval and branch readiness.
 - PR #5 merged at `a7b5fad2d327518c4e6eecebad2ab2c02cea8746` without Mark's required review, reviewers, or checks.
 - Mark reviewed the repository after that merge and requested a new correction PR.
-- Every future PR must remain draft until Mark reviews it.
-- The repository owner must not merge the correction PR or any lane PR without Mark's recorded authorization.
-- Draft correction PR #6 is open for Mark's review and must not be merged without his recorded authorization.
+- PR #6 merged at `3c6aea4fa6e3fc8c07e51cfef227a9d5e3664b43`.
+- Jack relayed that Mark waived review of the correction changes, approved the Phase Brief, waived Eduardo's missing revised brief as a lane blocker, and approved PORTAL-A/B/C launch.
+- Lane and integration PRs remain draft; no future merge is authorized by the lane-launch decision.
 
 ## Local Workspace State
 
 | Path | State |
 |---|---|
-| `N:\Factory-Portal-WorkSpace\Factory-Portal` | Correction checkout |
-| `N:\Factory-Portal-WorkSpace\Ai development Work` | Clean `main` checkout and worktree owner |
+| `N:\Factory-Portal-WorkSpace\Factory-Portal` | Coordinator shared-record checkout |
+| `N:\Factory-Portal-WorkSpace\Ai development Work` | Clean `main` checkout and worktree owner at approved base |
 | `N:\Factory-Portal-WorkSpace\factory-starter-kit` | Clean pinned process-source checkout |
-| `N:\Factory-Portal-A` | Clean local Lane A worktree at merged PR #5 base; not launched |
-| `N:\Factory-Portal-B` | Clean local Lane B worktree at merged PR #5 base; not launched |
-| `N:\Factory-Portal-C` | Clean local Lane C worktree at merged PR #5 base; not launched |
+| `N:\Factory-Portal-A` | Clean Lane A worktree and pushed branch at approved base; no deliverables yet |
+| `N:\Factory-Portal-B` | Clean Lane B worktree and pushed branch at approved base; no deliverables yet |
+| `N:\Factory-Portal-C` | Clean Lane C worktree and pushed branch at approved base; no deliverables yet |
 
-The lane branches have no lane deliverables, no active sessions, and no remote branches. They must be fast-forwarded to the eventual correction-PR merge SHA before any approved launch.
+The lane branches have no lane deliverables or active sessions. All three remote branches point to the approved common base.
 
 ## Files Actually Read
 
@@ -75,16 +75,14 @@ Pinned Factory Starter Kit sources read in the packet-required order:
 
 ## Missing or Deferred Sources
 
-- Eduardo's revised source brief: **missing and blocking full Phase Brief reconciliation**.
-- Sponsor approval of the Phase Brief: **not recorded**.
-- `THEO_FEATURE_REVIEW.md`: deferred and absent; no Theo approval is inferred.
+- Eduardo's revised source brief: **missing; waived as a blocker for these planning lanes; not reviewed**.
+- Phase Brief approval: **approved for PORTAL-A/B/C planning by the Mark decision relayed by Jack**.
+- `THEO_FEATURE_REVIEW.md`: deferred and absent; no Theo approval is inferred and production gates are unchanged.
 - Original PORTAL-B visual-direction evidence: not located.
 
 ## Phase Brief Status
 
-`PHASE_BRIEF.md` is a useful working draft but is explicitly non-canonical. Mark reported that the revised sponsor source expects delivery of an internal MVP, while the merged draft narrowed the outcome to preparing an MVP definition. The correction draft restores the full-phase MVP delivery outcome while preserving the current assignment's `PLANNING_ONLY` boundary.
-
-Full reconciliation remains blocked until Eduardo's revised source brief is provided and sponsor approval is recorded.
+`PHASE_BRIEF.md` is approved as the governing input for the three planning lanes. The correction restored the full-phase internal-MVP outcome while preserving the current assignment's `PLANNING_ONLY` boundary. Eduardo's missing revision remains unavailable and must not be cited as reviewed; Mark's recorded waiver makes it non-blocking for this lane assignment.
 
 ## Verification Status
 
@@ -94,11 +92,11 @@ Full reconciliation remains blocked until Eduardo's revised source brief is prov
 - `stage-lint`: not applicable; no Factory stage exists.
 - `pack-lint`: not applicable; no Factory pack exists.
 
-## Blocking Decisions
+## Launch Decision Record
 
-1. Provide Eduardo's revised source brief for exact reconciliation.
-2. Update GitHub issues #1–#4 to reflect PR #5, the correction PR, and current blockers.
-3. Mark must review the draft correction PR and explicitly approve or request changes.
-4. The correction PR must remain draft and unmerged until Mark authorizes merge.
-5. After authorized merge, record the exact new `main` SHA and fast-forward all lane worktrees to it.
-6. Mark must separately authorize lane launch.
+1. Phase Brief approved for PORTAL-A/B/C planning.
+2. Eduardo's missing revised brief waived as a planning-lane blocker without being treated as reviewed.
+3. Common lane base fixed at `3c6aea4fa6e3fc8c07e51cfef227a9d5e3664b43`.
+4. All three lane branches fast-forwarded, verified clean, and pushed.
+5. Each lane may create only its required outline and planning artifacts inside its owned path.
+6. Production implementation, Factory execution, integration-before-handoffs, and unapproved merges remain prohibited.

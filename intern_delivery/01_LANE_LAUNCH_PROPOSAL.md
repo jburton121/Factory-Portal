@@ -2,15 +2,17 @@
 
 ## Status and Launch Gate
 
-`CORRECTION_REVIEW_PENDING — DO NOT LAUNCH`
+`LANE_LAUNCH_APPROVED — BRANCHES READY`
 
-All lanes remain `PLANNING_ONLY`. Local branches and worktrees exist, but no lane has launched and no lane deliverable exists. PR #5 merged without Mark's required review. Do not push lane branches, open lane PRs, start lane sessions, initialize a Factory run, or create production code until Mark reviews the correction PR and separately approves lane launch.
+All lanes remain `PLANNING_ONLY`. Correction PR #6 merged, and Jack relayed Mark's approval of the Phase Brief, waiver of Eduardo's missing revised brief as a lane blocker, and authorization to launch PORTAL-A/B/C. The three branches are pushed at the approved common base. No lane deliverable exists yet. Do not initialize a Factory run or create production code.
 
 ## Shared Setup
 
-The correction branch adds the Portal `AGENTS.md` and project context spine requested by Mark. The correction PR is based on `main` at `a7b5fad2d327518c4e6eecebad2ab2c02cea8746`.
+The correction PR added the Portal `AGENTS.md` and project context spine requested by Mark. The approved common lane base is the PR #6 merge commit:
 
-The common lane base must be the exact `main` merge SHA produced after Mark approves and authorizes merge of the correction PR. Record that SHA in `00_CONTEXT_CONFIRMATION.md` and verify every worktree against it before launch.
+`3c6aea4fa6e3fc8c07e51cfef227a9d5e3664b43`
+
+Every lane worktree and remote lane branch was verified at that exact commit before outline work.
 
 | Lane | Branch | Worktree | Owned deliverable path |
 |---|---|---|---|
@@ -88,25 +90,28 @@ Forbidden in every lane:
 
 > You are PORTAL-C, the Scaffolding, Safety, and Verification planning lane for phase `PHASE_20260712_FACTORY_GUIDE_MVP`. Execution posture is `PLANNING_ONLY`. Read the Portal `AGENTS.md` and follow its complete Portal-context and pinned Factory Starter Kit read order before drafting. Work only under `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_c_scaffolding/`. Produce only the eight required Markdown planning artifacts; fixtures are specifications/catalog entries, not executable production assets. Define exact Portal inputs and generated-prompt outputs, common safety invariants, and the matrix for Codex/Claude Code/Cursor × greenfield/single-repo brownfield/multi-repo brownfield × Windows/macOS × URL/fallback. Specify deterministic dry-run, conflict, change, readiness, and exact-next-prompt reports. Cover every required fail-closed scenario and threat-model path/prompt injection, secrets, overwrite, remote execution, dependency installation, source drift, and false readiness. Prove by verification design that the browser never reads/uploads local directories and that prompts remain `PLANNING_ONLY` absent an approved execution contract. Do not create installers, run remote scripts, edit shared files, edit another lane, or implement production code. Before deep drafting, submit a concise safety-contract and matrix outline for coordinator review. Finish with `HANDOFF.md`; unresolved hosting, authentication, and source-release decisions must be explicit.
 
-## Coordinator Review Before Launch
+## Recorded Launch Decisions
 
-Mark must approve or amend:
+Jack relayed Mark's approval of:
 
-1. The correction PR based on `a7b5fad2d327518c4e6eecebad2ab2c02cea8746` and, after authorized merge, the exact new `main` SHA used as the lane base.
-2. The Phase Brief reconciliation status and handling of the missing Eduardo revised source brief.
+1. Correction PR #6 and exact common base `3c6aea4fa6e3fc8c07e51cfef227a9d5e3664b43`.
+2. The Phase Brief and waiver of the missing Eduardo revised source brief as a planning-lane blocker.
 3. Branch/worktree names and lane-owned paths.
 4. Parent/child GitHub issue structure and current statuses.
 5. The three launch prompts above.
 6. Handling of unavailable original visual-direction evidence for PORTAL-B.
 7. Whether the new Portal `AGENTS.md` and project context spine satisfy lane preflight.
 
-Only after Mark approves and authorizes merge of the correction PR:
+Completed launch preparation:
 
-1. update `main`;
-2. record the exact merge SHA;
-3. fast-forward and verify the existing isolated worktrees;
-4. update issue status;
-5. obtain separate `LANE_LAUNCH_APPROVED`;
-6. push lane branches;
-7. start outline-only lane sessions;
-8. review each first outline before deeper generation.
+1. updated local `main`;
+2. recorded the exact merge SHA;
+3. fast-forwarded and verified the existing isolated worktrees;
+4. recorded `LANE_LAUNCH_APPROVED`;
+5. pushed all three lane branches.
+
+Next:
+
+1. start outline-only lane work;
+2. review each first outline before deeper generation;
+3. open each lane's draft PR when it has a reviewable outline commit.

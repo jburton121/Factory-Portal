@@ -1,5 +1,13 @@
 # Factory Portal Changelog
 
+## 2026-07-13 — Planning lanes authorized
+
+- Recorded Jack's relay of Mark's approval of the Phase Brief and PORTAL-A/B/C planning-lane launch.
+- Recorded Mark's waiver of Eduardo's missing revised brief as a blocker for these planning lanes without claiming that source was reviewed.
+- Recorded correction PR #6 merge commit `3c6aea4fa6e3fc8c07e51cfef227a9d5e3664b43` as the common lane base.
+- Fast-forwarded, verified, and pushed the three lane branches without creating lane deliverables.
+- Preserved `PLANNING_ONLY`; production implementation, Factory execution, and unapproved merges remain prohibited.
+
 ## 2026-07-13 — Correction review preparation
 
 - Recorded that PR #5 merged without Mark's required review.

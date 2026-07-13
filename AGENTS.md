@@ -9,7 +9,7 @@ This file is the project adapter for `jburton121/Factory-Portal`. It governs pla
 - Execution posture: `PLANNING_ONLY`
 - Production implementation: not authorized
 - Factory run: not initialized
-- Lane launch: blocked pending Mark's explicit approval of the correction setup
+- Lane launch: approved for PORTAL-A, PORTAL-B, and PORTAL-C planning work at common base `3c6aea4fa6e3fc8c07e51cfef227a9d5e3664b43`
 - Merge rule: every PR remains draft until Mark reviews it; the repository owner must not merge without Mark's recorded authorization
 
 ## Source Authority
@@ -22,7 +22,7 @@ Use this precedence order:
 4. `INTERN_AI_DEVELOPMENT_WORK_PACKET.md`
 5. Reviewed Portal project context and lane artifacts
 
-If sources are missing or contradictory, stop and record the issue. Do not infer approval or stakeholder agreement.
+If sources are missing or contradictory, stop and record the issue unless an authorized human decision explicitly waives that source as a blocker. Record the waiver; do not claim the missing source was reviewed.
 
 ## Mandatory Read Order
 

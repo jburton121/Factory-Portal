@@ -42,15 +42,19 @@ The intended phase outcome is an internal Factory Portal MVP. The current correc
 - The pinned process commit is `06646d789c82cff25cb0acd45372d85274d21750`.
 - PR #5 merged the initial setup without Mark's required review.
 - Mark requested a correction PR before lane launch.
+- PR #6 merged the correction setup at `3c6aea4fa6e3fc8c07e51cfef227a9d5e3664b43`.
+- On 2026-07-13, repository owner Jack relayed Mark's decision that the Phase Brief is approved for the planning lanes, Eduardo's missing revised brief is waived as a lane blocker, and PORTAL-A/B/C may launch.
 
 ### Inferences
 
 - The MVP will likely need a content provenance model, responsive application shell, and deterministic prompt-generation boundary. These remain planning hypotheses until reviewed.
 
+### Waived for planning-lane launch
+
+- Eduardo's revised source brief is not present in the repository or workspace. Mark's waiver, relayed by Jack on 2026-07-13, means its absence does not block these planning lanes; the file must not be represented as reviewed.
+
 ### Unresolved
 
-- Eduardo's revised source brief is not present in the repository or workspace.
-- Sponsor approval of the canonical Phase Brief is not recorded.
 - Theo's feature review is deferred and absent.
 - The original visual-direction evidence is unavailable.
 - Hosting, authentication, analytics, localization, and tenancy decisions are outside the current approved planning boundary.

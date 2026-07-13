@@ -8,11 +8,11 @@ The intended phase outcome is an internal-first Factory Portal MVP delivered thr
 
 | Step | Status | Exit condition |
 |---|---|---|
-| Repository and source confirmation | Complete, correction required | Corrected context accepted by Mark |
-| Phase Brief reconciliation | Blocked | Eduardo's revised source brief is available and sponsor status is recorded |
-| Portal project context spine | Ready for correction review | `AGENTS.md` and required context documents accepted by Mark |
-| Correction PR | In progress | Mark explicitly approves; repository owner merges only after authorization |
-| PORTAL-A/B/C outline launch | Blocked | Exact reviewed main SHA and `LANE_LAUNCH_APPROVED` recorded |
+| Repository and source confirmation | Complete | Maintain source pin and decision evidence |
+| Phase Brief | Approved for planning lanes | Preserve `PLANNING_ONLY`; do not claim the waived Eduardo revision was reviewed |
+| Portal project context spine | Complete | Maintain with reviewed shared-state changes |
+| Correction PR | Complete | PR #6 merged at `3c6aea4fa6e3fc8c07e51cfef227a9d5e3664b43` |
+| PORTAL-A/B/C outline launch | Approved; branches ready | Coordinator reviews each first outline before deeper drafting |
 | Lane artifact development | Not started | Every lane records `LANE_READY` or evidence-backed `LANE_BLOCKED` |
 | Cross-lane integration | Not started | All lane handoffs exist |
 | Factory planning pack | Not started | Authorized brief and applicable gates are satisfied |
