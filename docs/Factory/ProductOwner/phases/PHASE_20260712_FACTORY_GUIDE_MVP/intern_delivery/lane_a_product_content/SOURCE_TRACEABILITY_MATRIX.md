@@ -98,7 +98,7 @@ These mappings show where a Portal requirement must remain compatible with canon
 | `A-DEC-001` | `HUMAN_DECISION` | Phase Brief approved for PORTAL-A/B/C planning; lanes remain `PLANNING_ONLY`. | `PB` Review and Approval Status; `CTX` Phase Brief Status and Launch Decision Record |
 | `A-DEC-002` | `HUMAN_DECISION` | Eduardo's unavailable revised brief is waived as a planning-lane blocker, without being treated as reviewed. | `PB` Source-waiver record; `CTX` Missing or Deferred Sources |
 | `A-DEC-003` | `HUMAN_DECISION` | PORTAL-A/B/C planning launch is approved. | `CTX` Launch Decision Record; `LAUNCH` Status and Launch Gate |
-| `A-DEC-004` | `HUMAN_DECISION` | `9213bef7550bf2e3d9c6e94d157969ed791860d2` is the Lane A common base for this deep-draft cycle. | Durable repository record: `https://github.com/jburton121/Factory-Portal/issues/2`, Status (`Common base`); locally reproducible with `git rev-parse HEAD` |
+| `A-DEC-004` | `HUMAN_DECISION` | `9213bef7550bf2e3d9c6e94d157969ed791860d2` is the Lane A common base for this deep-draft cycle. | Durable repository record: `https://github.com/jburton121/Factory-Portal/issues/2`, Status (`Common base`); locally reproduce the reviewed parent with `git rev-parse 730235755fc429be692e30512fac48d8ab63158e^`, which returns the recorded base. |
 
 ## Inferences and Unresolved Items
 
