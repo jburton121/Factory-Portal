@@ -2,9 +2,9 @@
 
 ## Status
 
-`LANE_READY`
+`LANE_BLOCKED`
 
-The eight planning drafts were corrected after an independent Red Team `CHANGES_REQUIRED` review. An independent correction recheck passed, and the coordinator completion review confirmed the Lane C quality bar. `LANE_READY` means ready for cross-lane planning integration only; it is not merge, implementation, production, or Factory-execution approval.
+The earlier eight-file package passed independent correction recheck and coordinator completion review. Mark's correction batch is now applied, but its first new independent recheck found a sequence-order inconsistency and incomplete durable current-review evidence. `C-BLOCK-RECHECK` keeps Lane C blocked until those corrections pass a new independent recheck and coordinator completion check. The posture remains `PLANNING_ONLY`; no merge, implementation, production, or Factory-execution approval is inferred.
 
 ## Scope Completed
 
@@ -43,7 +43,7 @@ The eight planning drafts were corrected after an independent Red Team `CHANGES_
 - URL and fallback payloads must be source-identical by immutable identity/digest.
 - Required-gate unknown/error/not-run states are blocked; planning success is `REVIEW_REQUIRED`, never execution-ready.
 - Reports use stable reason codes and deterministic field/list ordering.
-- Path confirmation authorizes inspection only; this planning work grants no write or overwrite authority.
+- Only the latest locally confirmed sequence-0 `PASS`, bound to the current full capability/target/source-observation evidence digest, authorizes bounded project inspection; Portal display confirmation alone grants no local authority, and this planning work grants no write or overwrite authority.
 - Sequence 0 is always validation; dry run is required before approval/write/readiness; all reports use one `exact_next` object and allowed per-type statuses.
 - Sequence-0 validation may emit deterministic revisions: local derivation reports `REVIEW_REQUIRED`, confirmation occurs inside the local tool, and only the latest unchanged-evidence revision may `PASS` and unlock project inspection.
 - Embedded fallback repairs source delivery only and never repairs missing tool/version safety capabilities.
@@ -58,7 +58,7 @@ The eight planning drafts were corrected after an independent Red Team `CHANGES_
 
 ## Blocking Issues
 
-- None for Lane C planning completion.
+- `C-BLOCK-RECHECK — BLOCKS_LANE`: Mark findings `MARK-C-004`, `MARK-C-005`, and `MARK-ALL-006` require a passing independent correction recheck and coordinator completion check after the sequence-order and durable-evidence residuals are corrected.
 
 ## Non-Blocking Issues
 
@@ -73,8 +73,8 @@ The eight planning drafts were corrected after an independent Red Team `CHANGES_
 - Mandatory Portal context re-read in `AGENTS.md` order at base `9213bef7550bf2e3d9c6e94d157969ed791860d2`: completed.
 - Pinned Starter Kit context re-read in required order at `06646d789c82cff25cb0acd45372d85274d21750`: completed.
 - Initial independent Red Team: `CHANGES_REQUIRED`; all enumerated corrections were applied.
-- Independent correction recheck: PASS — no remaining P1/P2 issue or regression; schema, path, protocol, determinism, capability, privacy, 36-cell coverage, fixture, boundary, and format checks passed.
-- Coordinator completion review: PASS — all Lane C required outputs and quality-bar controls are present; unresolved implementation/source-publication decisions remain explicitly classified below and cross-lane terminology remains an integration task.
+- Earlier independent correction recheck: PASS — no remaining P1/P2 issue or regression in the pre-Mark package; schema, path, protocol, determinism, capability, privacy, 36-cell coverage, fixture, boundary, and format checks passed.
+- Earlier coordinator completion review: PASS for the pre-Mark package. The current Mark-correction batch remains `C-BLOCK-RECHECK` and does not yet claim a new pass.
 - Stable-code validation: PASS — 43 definitions, 43 unique; `LOCAL_EVIDENCE_PROVENANCE_INVALID` covers browser-attested local evidence; zero duplicates.
 - Fixture validation: PASS — 68 unique fixture definitions; original correction fixtures `FX-C-071`–`FX-C-092` and Mark-correction fixtures `FX-C-093`–`FX-C-095` have expected result and forbidden-effect columns.
 - Matrix validation: PASS — exactly 36 unique tuples, zero missing/extra combinations, and zero undefined proof references.
@@ -88,13 +88,13 @@ The eight planning drafts were corrected after an independent Red Team `CHANGES_
 
 ## Red Team Findings and Corrections
 
-1. **Schema/source URL:** added canonical, expected, observed, and final URL; redirect chain/policy/evidence; consistent `retrieved_at`; `SOURCE_URL_INVALID`/`SOURCE_REDIRECT_UNAPPROVED`; positive/negative redirect fixtures.
-2. **Safe path serialization:** rejected newline/NUL/substitution/control/URI/traversal ambiguity; required absolute/confirmed/resolved/unique/non-overlap/containment/symlink evidence for every target, including every multi-repo target; added path codes/fixtures.
-3. **Missing fail-closed states:** added required-field, mode, confirmation, ordering, dry-run, approval, malformed-report, and scope-expansion codes with stop/evidence/recovery/fixtures.
-4. **Report determinism:** added sequence-0 validation, per-report statuses, stable evidence-ID generation, one `exact_next` shape, fixed next-action priority, and simultaneous-blocker preservation.
-5. **Tool capability:** added version-specific minimum capability checklist and `TOOL_CAPABILITY_UNVERIFIED`; clarified fallback is delivery-only.
-6. **Privacy:** removed implicit local-only assumptions; required network/transmission disclosure, consent, destination/data-scope and retention review; added fail-closed code/fixture.
-7. **Coverage inventory:** added 36 explicit conformance cells linked to defined reusable proof fixtures plus distinct ordering/approval/contradiction/multi-blocker/scope-widening fixtures.
+1. **`C-RT-001` — Schema/source URL:** added canonical, expected, observed, and final URL; redirect chain/policy/evidence; consistent `retrieved_at`; `SOURCE_URL_INVALID`/`SOURCE_REDIRECT_UNAPPROVED`; positive/negative redirect fixtures.
+2. **`C-RT-002` — Safe path serialization:** rejected newline/NUL/substitution/control/URI/traversal ambiguity; required absolute/confirmed/resolved/unique/non-overlap/containment/symlink evidence for every target, including every multi-repo target; added path codes/fixtures.
+3. **`C-RT-003` — Missing fail-closed states:** added required-field, mode, confirmation, ordering, dry-run, approval, malformed-report, and scope-expansion codes with stop/evidence/recovery/fixtures.
+4. **`C-RT-004` — Report determinism:** added sequence-0 validation, per-report statuses, stable evidence-ID generation, one `exact_next` shape, fixed next-action priority, and simultaneous-blocker preservation.
+5. **`C-RT-005` — Tool capability:** added version-specific minimum capability checklist and `TOOL_CAPABILITY_UNVERIFIED`; clarified fallback is delivery-only.
+6. **`C-RT-006` — Privacy:** removed implicit local-only assumptions; required network/transmission disclosure, consent, destination/data-scope and retention review; added fail-closed code/fixture.
+7. **`C-RT-007` — Coverage inventory:** added 36 explicit conformance cells linked to defined reusable proof fixtures plus distinct ordering/approval/contradiction/multi-blocker/scope-widening fixtures.
 
 ## Durable Review Evidence
 
@@ -102,6 +102,7 @@ The eight planning drafts were corrected after an independent Red Team `CHANGES_
 |---|---|---|---|---|---|---|---|
 | `C-REV-RT-20260713` | Independent Red Team and correction recheck | Codex agent session `/root/portal_b_outline` | 2026-07-13 | `C-RT-001`–`C-RT-007` (the seven rows in **Red Team Findings and Corrections**) | `26dfd53e69210d2972299f37611e93caebcbf4f4` | Re-ran URL/retrieval/redirect, safe-path/multi-repo, protocol-code, report-determinism, capability/fallback, privacy, 36-cell matrix, fixture, boundary, and format checks; `PASS` with no remaining P1/P2 issue or regression. | This file: **Verification** and **Red Team Findings and Corrections**; `VERIFICATION_STRATEGY.md`; PR #13 at the correction commit. |
 | `C-REV-COORD-20260713` | Coordinator completion review | Codex coordinator session `/root` | 2026-07-13 | `C-RT-001`–`C-RT-007`; Lane C completion gate | `26dfd53e69210d2972299f37611e93caebcbf4f4` | Confirmed the independent `PASS`, eight-file boundary, common safety contract, explicit unresolved implementation/source-publication decisions, and planning-only authority; `ACCEPTED_FOR_CROSS_LANE_PLANNING`. | This file: **Status**, **Blocking Issues**, **Verification**, and **Cross-Lane Dependencies**; `VERIFICATION_STRATEGY.md > Exit Criteria`. |
+| `C-REV-MARK-20260713-01` | Mark correction batch and independent recheck | Mark review message supplied by Jack to coordinator session `/root`; independent recheck by Codex agent session `/root/portal_b_outline` | 2026-07-13 | `MARK-C-004`, `MARK-C-005`, `MARK-ALL-006`; residuals `C-RC-001`, `C-RC-002` | `a62483b4b2212a399db72d4edf1c7495e0dd1886` | Rechecked Portal/local field ownership, sequence-0 ordering, source observations, confirmation authority, 43 reason codes, 68 fixtures, 36 matrix cells, status synchronization, review evidence, path boundary, and format. Result `CHANGES_REQUIRED`: sequence 0 could pass before source observations, approval wording was ambiguous, and the current Mark review chain was not yet durable. | This row durably records the supplied Mark review without claiming a GitHub review thread; this file at the next correction commit, `BOOTSTRAP_INSTRUCTION_CONTRACT.md > Ordered Bootstrap Protocol`, and `VERIFICATION_STRATEGY.md`. |
 
 ## Cross-Lane Dependencies
 

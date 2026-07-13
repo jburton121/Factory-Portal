@@ -2,7 +2,7 @@
 
 ## Status and Scope
 
-`COMPLETE_DRAFT — LANE_READY`; `PLANNING_ONLY`. The Lane C planning artifacts completed an independent Red Team review, correction recheck, and coordinator completion review. This strategy still does not claim that application tests, Factory validators, live tool conformance, or executable fixtures were run.
+`COMPLETE_DRAFT — LANE_BLOCKED: C-BLOCK-RECHECK`; `PLANNING_ONLY`. The earlier Lane C package completed an independent Red Team review, correction recheck, and coordinator completion review. Mark's correction batch is undergoing a new independent recheck; no pass is claimed for that batch yet. This strategy still does not claim that application tests, Factory validators, live tool conformance, or executable fixtures were run.
 
 ## Verification Tiers
 
@@ -55,7 +55,7 @@ Expected evidence: static search results, component/control inventory, browser p
 - Reason codes, evidence, paths, conflicts, and gates have defined ordering.
 - Equivalent URL and embedded payloads yield equivalent semantic prompt bodies/source identity.
 - A retry retains unresolved prior blockers until evidence marks them resolved.
-- Sequence 0 is always `validation`; revisions are deterministic, `REVIEW_REQUIRED` permits only in-tool confirmation, and only the latest `PASS` unlocks inspection; a valid sequence-1 dry run remains mandatory before approval/write/readiness.
+- Sequence 0 is always `validation`; capability, target, and source-observation evidence are all inside its digest; revisions are deterministic; `REVIEW_REQUIRED` permits only in-tool confirmation; evidence changes invalidate confirmation; and only the latest unchanged-evidence `PASS` unlocks inspection. A valid sequence-1 dry run remains mandatory before approval/write/readiness.
 - Every report type uses only its allowed status and the same `exact_next` object.
 - Evidence IDs derive from the canonical redacted evidence tuple; discovery order cannot change them.
 - Exact-next priority is fixed; simultaneous blockers remain in `preserved_blockers`; prompt text cannot widen allowed scope.
@@ -86,8 +86,8 @@ The correction review additionally requires exact, reproducible static checks:
 - **Path check:** all unsafe serialization classes and every locally derived per-target multi-repo absolute/locally-confirmed/resolved/unique/non-overlap/containment/symlink rule are present with codes and fixtures; `FX-C-093`–`095` prove browser separation and no validation deadlock.
 - **Git diff check:** only the eight Lane C Markdown files change and `git diff --check` reports no whitespace error.
 
-`knowledge_lint`, `stage-lint`, and `pack-lint` are not applicable because no Factory run/stage/pack exists. The independent correction recheck and coordinator completion review passed; Lane C is `LANE_READY` for cross-lane planning integration only.
+`knowledge_lint`, `stage-lint`, and `pack-lint` are not applicable because no Factory run/stage/pack exists. The earlier package's independent correction recheck and coordinator completion review passed; the current Mark-correction batch remains `C-BLOCK-RECHECK` until its new recheck passes.
 
 ## Exit Criteria
 
-Lane C met the exit criteria: an independent Red Team challenged destructive commands, silent fallback, ambiguous paths, missing evidence, tool drift, injection/secrets, and false readiness; the correction recheck found no remaining P1/P2 issue or regression; and the coordinator confirmed artifact completeness. Cross-lane terminology remains explicitly assigned to planning integration.
+Lane C previously met the exit criteria. It temporarily returns to `LANE_BLOCKED` under `C-BLOCK-RECHECK` while Mark's source/target-evidence corrections undergo a new independent recheck and coordinator completion check. Cross-lane terminology remains explicitly assigned to planning integration.

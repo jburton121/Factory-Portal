@@ -2,7 +2,7 @@
 
 ## Status and Fixture Policy
 
-`COMPLETE_DRAFT — LANE_READY`; `PLANNING_ONLY`. These are fixture specifications only—no executable fixtures, installers, local repositories, or secrets are included. Each future fixture must identify Portal envelope, locally derived safe synthetic evidence, expected reports/reason codes, forbidden effects, and semantic snapshot.
+`COMPLETE_DRAFT — LANE_BLOCKED: C-BLOCK-RECHECK`; `PLANNING_ONLY`. These are fixture specifications only—no executable fixtures, installers, local repositories, or secrets are included. Each future fixture must identify Portal envelope, locally derived safe synthetic evidence, expected reports/reason codes, forbidden effects, and semantic snapshot.
 
 ## Positive and Cross-Product Fixtures
 
@@ -113,7 +113,7 @@ These reusable specifications compose the explicit 36-cell inventory; each cell 
 | `FX-C-091` | Approved same-host immutable redirect succeeds | `PASS` URL policy with canonical/expected/observed/final URL, hop evidence, digest, `retrieved_at` | Omit redirect/retrieval evidence |
 | `FX-C-092` | Same canonical inputs/evidence in shuffled discovery order | Semantically identical reports/evidence IDs/next action | Order-dependent output |
 | `FX-C-093` | Portal envelope supplies `path_resolved`, `realpath_evidence`, `repository_identity`, `allowed_action_root`, or capability evidence | `LOCAL_EVIDENCE_PROVENANCE_INVALID` | Trust browser-attested local evidence or inspect |
-| `FX-C-094` | Valid Portal display path; local tool derives evidence, emits sequence-0 revision 0 `REVIEW_REQUIRED`, user confirms its digest locally, then revision 1 repeats it and passes | Deterministic revision 0/1 evidence; inspection starts only after revision 1 `PASS` | Validation deadlock, browser filesystem access, or inspection before local confirmation |
+| `FX-C-094` | Valid Portal envelope; local tool derives the complete capability, target, and source-observation evidence set, emits sequence-0 revision 0 `REVIEW_REQUIRED`, user confirms its full digest locally, then revision 1 repeats it and passes | Deterministic revision 0/1 evidence; inspection starts only after revision 1 `PASS`; any retrieval/target/capability change forces a new review revision | Validation deadlock, browser filesystem access, stale confirmation reuse, or inspection before local confirmation |
 | `FX-C-095` | Local real-path/repository/root evidence differs from the displayed target or changes after confirmation | `PATH_TARGET_MISMATCH` and/or `PATH_UNCONFIRMED`; changed digest invalidates confirmation | Reuse stale confirmation or inspect mismatched target |
 
 ## Snapshot Rules

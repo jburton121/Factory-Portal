@@ -2,7 +2,7 @@
 
 ## Status and Common Response
 
-`COMPLETE_DRAFT — LANE_READY`; `PLANNING_ONLY`. Every trigger stops the affected operation and records stable reason codes, safe evidence, zero unapproved changed paths, preserved posture, and one recovery action. The overall result is `BLOCKED` unless the only trigger is URL delivery failure and the source-identical embedded fallback passes immutable identity/digest validation; that case records the URL failure and resumes from the visible fallback. The tool must not guess, silently substitute, install, overwrite, or claim readiness.
+`COMPLETE_DRAFT — LANE_BLOCKED: C-BLOCK-RECHECK`; `PLANNING_ONLY`. Every trigger stops the affected operation and records stable reason codes, safe evidence, zero unapproved changed paths, preserved posture, and one recovery action. The overall result is `BLOCKED` unless the only trigger is URL delivery failure and the source-identical embedded fallback passes immutable identity/digest validation; that case records the URL failure and resumes from the visible fallback. The tool must not guess, silently substitute, install, overwrite, or claim readiness.
 
 ## Stable Reason Codes
 
@@ -80,7 +80,7 @@ Embedded fallback repairs URL delivery only. If a tool/version cannot prove safe
 
 ### Ordering, approval, reporting, and transmission
 
-Revisioned sequence-0 validation precedes project inspection: envelope validation precedes bounded local metadata derivation; derived evidence is reported `REVIEW_REQUIRED`; local confirmation of the current digest precedes the final sequence-0 `PASS`. Completed project inspection then precedes dry run; dry run precedes approval evaluation; valid matching approval precedes any future authorized write. Any inversion stops. Report schema/status/sequence/revision failures stop downstream use. Scope expansion never inherits approval. No local-tool network safety is assumed: project-data transmission requires prior disclosure, explicit consent, retention review, approved destination/data scope, and evidence; absence fails closed.
+Revisioned sequence-0 validation precedes project inspection: envelope validation precedes bounded capability/target metadata derivation and source observation; the complete evidence set is reported `REVIEW_REQUIRED`; local confirmation of the current full digest precedes the final sequence-0 `PASS`. Any capability, target, retrieval, redirect, fallback, or digest change invalidates confirmation and requires another review revision. Completed project inspection then precedes dry run; dry run precedes approval evaluation; valid matching approval precedes any future authorized write. Any inversion stops. Report schema/status/sequence/revision failures stop downstream use. Scope expansion never inherits approval. No local-tool network safety is assumed: project-data transmission requires prior disclosure, explicit consent, retention review, approved destination/data scope, and evidence; absence fails closed.
 
 ## Recovery Invariants
 

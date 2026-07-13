@@ -2,7 +2,7 @@
 
 ## Status and Coverage Rule
 
-`COMPLETE_DRAFT — LANE_READY`; `PLANNING_ONLY`. The supported cross-product is 3 tools × 2 operating systems × 3 project modes × 2 delivery methods = 36 combinations. Every combination inherits the common contract; the orthogonal tables below define all permitted variation without duplicating safety rules.
+`COMPLETE_DRAFT — LANE_BLOCKED: C-BLOCK-RECHECK`; `PLANNING_ONLY`. The supported cross-product is 3 tools × 2 operating systems × 3 project modes × 2 delivery methods = 36 combinations. Every combination inherits the common contract; the orthogonal tables below define all permitted variation without duplicating safety rules.
 
 ## Tool Matrix
 

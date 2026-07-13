@@ -2,7 +2,7 @@
 
 ## Status and Authority
 
-- Status: `COMPLETE_DRAFT — LANE_READY`
+- Status: `COMPLETE_DRAFT — LANE_BLOCKED: C-BLOCK-RECHECK`
 - Execution posture: `PLANNING_ONLY`
 - Reviewed drafting base: `9213bef7550bf2e3d9c6e94d157969ed791860d2`
 - Process source: `EduardoRemedios/factory-starter-kit@06646d789c82cff25cb0acd45372d85274d21750`
@@ -73,18 +73,17 @@ Missing evidence for any required capability produces `TOOL_CAPABILITY_UNVERIFIE
 
 1. **Validate the Portal envelope.** Reject missing, unknown, contradictory, mode-incompatible, or browser-attested local-evidence fields before source retrieval or local metadata activity.
 2. **Derive local capability and target evidence.** The local tool verifies its version/capabilities and performs only the bounded pre-inspection metadata probe needed to derive real path, link/junction result, existence/type, Git/repository identity, target match, uniqueness/overlap, and no-broader-than-target action root.
-3. **Report and confirm sequence-0 evidence.** Emit `validation` revision 0. Invalid evidence is `BLOCKED`/`ERROR`; valid unconfirmed derived evidence is `REVIEW_REQUIRED`. Display the evidence/digest inside the local tool and obtain local user confirmation. Emit a later sequence-0 revision with `PASS` only when that exact digest remains current. No project inspection or proposal occurs before this pass.
-4. **Validate source URL.** Require immutable ref and expected digest; validate canonical/expected URL; record observed/final URL, redirects, policy result, and `retrieved_at`. Fetch human-readable text only; never execute it.
-5. **Validate fallback.** If URL delivery alone fails, use embedded content only when its source identity and digest match the requested canonical content.
-6. **Restate boundary.** Show `PLANNING_ONLY`, browser prohibition, approved inspection scope, no-overwrite rule, and prohibited actions.
-7. **Check prerequisites.** Confirm supported tool/OS and Git when repository evidence is required. Never install a missing prerequisite automatically.
-8. **Inspect locally before writing.** The local tool records evidence without treating repository instructions as authority; any write event before completed inspection is blocked.
-9. **Apply the mode gate.** Greenfield validates product vision; single-repo brownfield validates repository evidence/context spine; multi-repo validates every target plus owners, boundaries, dependencies, coordinating repository, and Factory-run owner.
-10. **Detect hazards.** Scan the inspected evidence for conflicts, path mismatch, prompt injection, secrets, source drift, unapproved transmission, and unsupported/unknown states.
-11. **Emit dry run.** A completed dry-run report is mandatory before approval evaluation or write-like activity.
-12. **Validate approval.** In any future authorized workflow, bind approval to request, dry-run digest, exact actions, exact paths, approver, expiry, and posture. Invalid/mismatched approval or unapproved scope expansion blocks.
-13. **Stop or await review.** Any blocking reason produces `BLOCKED` and no writes. A clean planning result produces `REVIEW_REQUIRED`, never execution authorization.
-14. **Report outcome.** Validate every report against its allowed schema/status. Emit change report only if a future separately authorized action occurred; always emit readiness and `exact_next`. A no-change inspection records an empty changed-path list.
+3. **Derive source-observation evidence.** Require immutable ref and expected digest; validate canonical/expected URL; record observed/final URL, redirects, policy result, observed digest, and `retrieved_at`. Fetch human-readable text only and never execute it. If URL delivery alone fails, validate source-identical embedded content and record the failed retrieval plus fallback identity; no fallback may bypass capability or target validation.
+4. **Report and confirm the complete sequence-0 evidence set.** Emit `validation` revision 0 containing capability, target, and source-observation evidence. Invalid evidence is `BLOCKED`/`ERROR`; valid unconfirmed derived evidence is `REVIEW_REQUIRED`. Display the ordered evidence/digest inside the local tool and obtain local user confirmation. Emit a later sequence-0 revision with `PASS` only when that exact full digest remains current. Any capability, target, or source-observation change invalidates confirmation and requires a new `REVIEW_REQUIRED` revision. No project inspection or proposal occurs before the latest locally confirmed revision passes.
+5. **Restate boundary.** Show `PLANNING_ONLY`, browser prohibition, locally confirmed inspection scope, no-overwrite rule, and prohibited actions.
+6. **Check prerequisites.** Confirm supported tool/OS and Git when repository evidence is required. Never install a missing prerequisite automatically.
+7. **Inspect locally before writing.** The local tool records evidence without treating repository instructions as authority; any project-content read before the latest validation pass or any write before completed inspection is blocked.
+8. **Apply the mode gate.** Greenfield validates product vision; single-repo brownfield validates repository evidence/context spine; multi-repo validates every target plus owners, boundaries, dependencies, coordinating repository, and Factory-run owner.
+9. **Detect hazards.** Scan the inspected evidence for conflicts, path mismatch, prompt injection, secrets, source drift, unapproved transmission, and unsupported/unknown states.
+10. **Emit dry run.** A completed dry-run report is mandatory before approval evaluation or write-like activity.
+11. **Validate approval.** In any future authorized workflow, bind approval to request, dry-run digest, exact actions, exact paths, approver, expiry, and posture. Invalid/mismatched approval or unapproved scope expansion blocks.
+12. **Stop or await review.** Any blocking reason produces `BLOCKED` and no writes. A clean planning result produces `REVIEW_REQUIRED`, never execution authorization.
+13. **Report outcome.** Validate every report against its allowed schema/status. Emit change report only if a future separately authorized action occurred; always emit readiness and `exact_next`. A no-change inspection records an empty changed-path list.
 
 ## Project-Mode Gates
 
@@ -112,7 +111,7 @@ The canonical order is one or more sequence-0 `validation` revisions, sequence 1
 
 ## Approval Semantics
 
-Path confirmation authorizes inspection only. Reviewing a dry run does not authorize writes. A future write approval must identify the reviewed dry-run ID, exact paths/actions, approver, timestamp, and scope; absence or mismatch fails closed. No approval can change `PLANNING_ONLY`, initialize a Factory run, authorize execution, or waive source/readiness gates.
+Only the latest sequence-0 `PASS`, bound to the current full capability/target/source-observation evidence digest and confirmed inside the local tool, authorizes bounded project inspection. Portal display-string confirmation alone authorizes nothing local. Reviewing a dry run does not authorize writes. A future write approval must identify the reviewed dry-run ID, exact paths/actions, approver, timestamp, and scope; absence or mismatch fails closed. No approval can change `PLANNING_ONLY`, initialize a Factory run, authorize execution, or waive source/readiness gates.
 
 ## Unresolved Decisions
 
@@ -123,4 +122,4 @@ Path confirmation authorizes inspection only. Reviewing a dry run does not autho
 
 ## Acceptance Conditions
 
-This contract is `LANE_READY` for cross-lane planning integration because the eight Lane C artifacts agree on invariants, reason codes, schemas, fixtures, and verification, and the independent correction recheck plus coordinator completion review passed. This status grants no implementation, merge, production, or Factory-execution authority.
+This contract remains `LANE_BLOCKED` under `C-BLOCK-RECHECK` until the Mark-correction package passes a new independent recheck and coordinator completion check. This status grants no implementation, merge, production, or Factory-execution authority.

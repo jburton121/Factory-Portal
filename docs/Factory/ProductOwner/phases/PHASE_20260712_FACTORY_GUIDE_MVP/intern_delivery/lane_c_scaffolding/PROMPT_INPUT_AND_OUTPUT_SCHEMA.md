@@ -2,7 +2,7 @@
 
 ## Status
 
-`COMPLETE_DRAFT — LANE_READY`; `PLANNING_ONLY`. This is a language-neutral planning schema, not executable validation code. Normative authority is the Phase Brief, work packet sections 3.6/9, and `BOOTSTRAP_INSTRUCTION_CONTRACT.md`.
+`COMPLETE_DRAFT — LANE_BLOCKED: C-BLOCK-RECHECK`; `PLANNING_ONLY`. This is a language-neutral planning schema, not executable validation code. Normative authority is the Phase Brief, work packet sections 3.6/9, and `BOOTSTRAP_INSTRUCTION_CONTRACT.md`.
 
 ## Portal-Provided Input Envelope
 
@@ -58,9 +58,9 @@ The local tool derives and reports these fields during sequence-0 validation wit
 
 ### Sequence-0 validation revisions and deadlock prevention
 
-1. Revision 0 validates the Portal envelope and derives local capability/target/source evidence. Invalid form/provenance stops with `BLOCKED` or `ERROR` and no inspection.
+1. Revision 0 validates the Portal envelope and derives the complete local capability, target, and source-observation evidence set. Invalid form/provenance stops with `BLOCKED` or `ERROR` and no inspection.
 2. If derived evidence is valid but not yet confirmed locally, sequence 0 emits `REVIEW_REQUIRED`, displays the ordered evidence/digest, and sets `exact_next` to local confirmation. No project inspection or proposed change is allowed.
-3. After the user confirms that exact digest inside the local tool, sequence 0 emits the next deterministic `validation_revision` with `PASS`. Any changed evidence invalidates the confirmation and returns to `REVIEW_REQUIRED`.
+3. After the user confirms that exact full evidence digest inside the local tool, sequence 0 emits the next deterministic `validation_revision` with `PASS`. Any capability, target, retrieval, redirect, fallback, or digest change invalidates the confirmation and returns to `REVIEW_REQUIRED`.
 4. Only the latest sequence-0 revision with `PASS` unlocks local project inspection. This revision mechanism prevents a validation deadlock without asking the Portal to know local facts.
 
 ## Generated Prompt Sections
