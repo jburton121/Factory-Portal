@@ -2,27 +2,29 @@
 
 ## Status and Launch Gate
 
-`PROPOSED_FOR_REVIEW — DO_NOT_LAUNCH`
+`CORRECTION_REVIEW_PENDING — DO NOT LAUNCH`
 
-All lanes remain `PLANNING_ONLY`. The target repository, default branch, base commit, canonical process repository, immutable process commit, and completed draft Phase Brief are confirmed. Human sponsor confirmation remains pending; `THEO_FEATURE_REVIEW.md` is explicitly deferred and no approval is inferred. Create no branch, worktree, issue, pull request, Factory run, or agent session until required pre-launch context is available and Mark reviews this setup.
+All lanes remain `PLANNING_ONLY`. Local branches and worktrees exist, but no lane has launched and no lane deliverable exists. PR #5 merged without Mark's required review. Do not push lane branches, open lane PRs, start lane sessions, initialize a Factory run, or create production code until Mark reviews the correction PR and separately approves lane launch.
 
 ## Shared Setup
 
-The Portal repository has no `AGENTS.md` or other naming convention at current HEAD. Unless Mark directs otherwise, create every lane from Portal `main` at reviewed base commit `3b463851754ed61e31f565c11d6b7a9364204dce` using:
+The correction branch adds the Portal `AGENTS.md` and project context spine requested by Mark. The correction PR is based on `main` at `a7b5fad2d327518c4e6eecebad2ab2c02cea8746`.
 
-| Lane | Branch | Worktree sibling | Owned deliverable path |
+The common lane base must be the exact `main` merge SHA produced after Mark approves and authorizes merge of the correction PR. Record that SHA in `00_CONTEXT_CONFIRMATION.md` and verify every worktree against it before launch.
+
+| Lane | Branch | Worktree | Owned deliverable path |
 |---|---|---|---|
-| PORTAL-A | `codex/factory-portal-lane-a-content` | `N:\Factory-Portal-WorkSpace\factory-portal-a` | `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_a_product_content/` |
-| PORTAL-B | `codex/factory-portal-lane-b-experience` | `N:\Factory-Portal-WorkSpace\factory-portal-b` | `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_b_experience/` |
-| PORTAL-C | `codex/factory-portal-lane-c-scaffolding` | `N:\Factory-Portal-WorkSpace\factory-portal-c` | `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_c_scaffolding/` |
+| PORTAL-A | `codex/factory-portal-lane-a-content` | `N:\Factory-Portal-A` | `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_a_product_content/` |
+| PORTAL-B | `codex/factory-portal-lane-b-experience` | `N:\Factory-Portal-B` | `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_b_experience/` |
+| PORTAL-C | `codex/factory-portal-lane-c-scaffolding` | `N:\Factory-Portal-C` | `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_c_scaffolding/` |
 
-Shared canonical files and `intern_delivery/integration/` remain integration-owned. Each lane gets a child issue linked to one parent issue and an early draft PR only after setup approval and lane launch. If Portal `main` moves before launch, re-check the new base and update this proposal rather than silently using another commit.
+Shared canonical files and `intern_delivery/integration/` remain integration-owned. Issues #1–#4 already exist. Each lane opens a draft PR only after setup approval, lane-launch approval, and a reviewed initial outline commit. Every PR remains draft until Mark reviews it. If `main` moves before launch, re-check the base and update the context record rather than silently using another commit.
 
 ## Common Allowed and Forbidden Scope
 
 Allowed in every lane:
 
-- Read all confirmed canonical context.
+- Read all confirmed Portal and pinned Factory Starter Kit context.
 - Write only the lane-owned Markdown planning artifacts listed below.
 - Record sources, evidence, assumptions, blockers, and reviewer decisions.
 - Perform non-production research, specification, fixture design, risk analysis, and verification design.
@@ -30,9 +32,9 @@ Allowed in every lane:
 Forbidden in every lane:
 
 - Production Portal code, executable installers, or implementation prompts.
-- Edits to Factory Core or canonical shared context.
+- Edits to Factory Core or shared canonical context.
 - Edits to another lane's directory or the integration directory.
-- Factory run initialization, execution authorization, merge, direct push to the default branch, or invented approval.
+- Factory run initialization, execution authorization, merge, direct push to `main`, or invented approval.
 - Claims that Theo, Mark, or the sponsor approved anything not recorded in canonical evidence.
 - Browser access to or upload of a user's local project directory.
 
@@ -50,7 +52,7 @@ Forbidden in every lane:
 
 ### Launch Prompt
 
-> You are PORTAL-A, the Product, Content, and Information Architecture planning lane for phase `PHASE_20260712_FACTORY_GUIDE_MVP`. Execution posture is `PLANNING_ONLY`. First read `AGENTS.md`, then the nine mandatory context sources in the exact order recorded in the assignment packet. Confirm the immutable Factory Starter Kit source version and cite it in every normative artifact. Work only under `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_a_product_content/`. Produce only the seven required Markdown deliverables. Inventory every normative Portal claim and classify it as sourced, `BLOCKING`, `NON_BLOCKING`, or `INFERENCE`; never invent stakeholder agreement, approval, or execution authority. Cover the eight top-level Portal areas, five audience journeys, three project modes, explicit greenfield and brownfield entry gates, provenance metadata, and 12–20 issue-ready MVP stories bounded to four sprints. Red-team jargon, contradictions, unsupported promises, role drift, and any suggestion that the Portal replaces Factory Core. Do not edit shared/canonical files, another lane, integration files, or production code. Before deep drafting, submit a concise outline and source map for coordinator review. Finish with `HANDOFF.md` in the mandated format and mark `LANE_READY` only if every quality gate is evidenced; otherwise mark `LANE_BLOCKED`.
+> You are PORTAL-A, the Product, Content, and Information Architecture planning lane for phase `PHASE_20260712_FACTORY_GUIDE_MVP`. Execution posture is `PLANNING_ONLY`. Read the Portal `AGENTS.md` and follow its complete Portal-context and pinned Factory Starter Kit read order before drafting. Work only under `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_a_product_content/`. Produce only the seven required Markdown deliverables. Inventory every normative Portal claim and classify it as sourced, `BLOCKING`, `NON_BLOCKING`, or `INFERENCE`; never invent stakeholder agreement, approval, or execution authority. Cover the eight top-level Portal areas, five audience journeys, three project modes, explicit greenfield and brownfield entry gates, provenance metadata, and 12–20 issue-ready MVP stories bounded to four sprints. Red-team jargon, contradictions, unsupported promises, role drift, and any suggestion that the Portal replaces Factory Core. Do not edit shared files, another lane, integration files, or production code. Before deep drafting, submit a concise outline and source map for coordinator review. Finish with `HANDOFF.md` in the mandated format and mark `LANE_READY` only if every quality gate is evidenced; otherwise mark `LANE_BLOCKED`.
 
 ## PORTAL-B — UX, Responsive Behavior, and Accessibility
 
@@ -67,7 +69,7 @@ Forbidden in every lane:
 
 ### Launch Prompt
 
-> You are PORTAL-B, the UX, Responsive Behavior, and Accessibility planning lane for phase `PHASE_20260712_FACTORY_GUIDE_MVP`. Execution posture is `PLANNING_ONLY`. First read `AGENTS.md`, then the nine mandatory context sources in the exact order recorded in the assignment packet. Work only under `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_b_experience/`. Produce only the eight required non-production Markdown artifacts. Define end-to-end flows for three project modes and five audiences, including success, blocked, error, loading, copied, stale-source, recovery, and readiness states. Specify inspectable responsive behavior at 320, 768, 1024, and 1440 pixels; mobile step transformations; keyboard and focus behavior; skip navigation; semantics; labels and errors; announcements; contrast; touch targets; and copy-prompt behavior. Compare three professional visual directions only when their evidence is available; otherwise record the missing artifacts as a blocker and request Mark's decision. Ensure no state implies false readiness or browser filesystem access. Follow the packet's visual constraints. Do not edit shared/canonical files, another lane, integration files, or production UI code. Before deep drafting, submit a concise flow/state outline for coordinator review. Finish with the mandated `HANDOFF.md`; use `LANE_BLOCKED` whenever dependencies prevent the quality bar.
+> You are PORTAL-B, the UX, Responsive Behavior, and Accessibility planning lane for phase `PHASE_20260712_FACTORY_GUIDE_MVP`. Execution posture is `PLANNING_ONLY`. Read the Portal `AGENTS.md` and follow its complete Portal-context and pinned Factory Starter Kit read order before drafting. Work only under `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_b_experience/`. Produce only the eight required non-production Markdown artifacts. Define end-to-end flows for three project modes and five audiences, including success, blocked, error, loading, copied, stale-source, recovery, and readiness states. Specify inspectable responsive behavior at 320, 768, 1024, and 1440 pixels; mobile step transformations; keyboard and focus behavior; skip navigation; semantics; labels and errors; announcements; contrast; touch targets; and copy-prompt behavior. Compare three professional visual directions only when their evidence is available; otherwise record the missing evidence as a blocker and request Mark's decision. Ensure no state implies false readiness or browser filesystem access. Do not edit shared files, another lane, integration files, or production UI code. Before deep drafting, submit a concise flow/state outline for coordinator review. Finish with `HANDOFF.md`; use `LANE_BLOCKED` whenever dependencies prevent the quality bar.
 
 ## PORTAL-C — Scaffolding, Safety, and Verification
 
@@ -84,18 +86,27 @@ Forbidden in every lane:
 
 ### Launch Prompt
 
-> You are PORTAL-C, the Scaffolding, Safety, and Verification planning lane for phase `PHASE_20260712_FACTORY_GUIDE_MVP`. Execution posture is `PLANNING_ONLY`. First read `AGENTS.md`, then the nine mandatory context sources in the exact order recorded in the assignment packet. Confirm and cite an immutable Factory Starter Kit source version. Work only under `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_c_scaffolding/`. Produce only the eight required Markdown planning artifacts; fixtures are specifications/catalog entries, not executable production assets. Define exact Portal inputs and generated-prompt outputs, common safety invariants, and the matrix for Codex/Claude Code/Cursor × greenfield/single-repo brownfield/multi-repo brownfield × Windows/macOS × URL/fallback. Specify deterministic dry-run, conflict, change, readiness, and exact-next-prompt reports. Cover every required fail-closed scenario and threat-model path/prompt injection, secrets, overwrite, remote execution, dependency installation, source drift, and false readiness. Prove by verification design that the browser never reads/uploads local directories and that all prompts remain `PLANNING_ONLY` absent an approved execution contract. The primary path must not be opaque remote script execution. Do not create installers, run remote scripts, edit shared/canonical files, edit another lane, or implement production code. Before deep drafting, submit a concise safety-contract and matrix outline for coordinator review. Finish with the mandated `HANDOFF.md`; unresolved hosting, authentication, and source-release decisions must be explicit.
+> You are PORTAL-C, the Scaffolding, Safety, and Verification planning lane for phase `PHASE_20260712_FACTORY_GUIDE_MVP`. Execution posture is `PLANNING_ONLY`. Read the Portal `AGENTS.md` and follow its complete Portal-context and pinned Factory Starter Kit read order before drafting. Work only under `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_c_scaffolding/`. Produce only the eight required Markdown planning artifacts; fixtures are specifications/catalog entries, not executable production assets. Define exact Portal inputs and generated-prompt outputs, common safety invariants, and the matrix for Codex/Claude Code/Cursor × greenfield/single-repo brownfield/multi-repo brownfield × Windows/macOS × URL/fallback. Specify deterministic dry-run, conflict, change, readiness, and exact-next-prompt reports. Cover every required fail-closed scenario and threat-model path/prompt injection, secrets, overwrite, remote execution, dependency installation, source drift, and false readiness. Prove by verification design that the browser never reads/uploads local directories and that prompts remain `PLANNING_ONLY` absent an approved execution contract. Do not create installers, run remote scripts, edit shared files, edit another lane, or implement production code. Before deep drafting, submit a concise safety-contract and matrix outline for coordinator review. Finish with `HANDOFF.md`; unresolved hosting, authentication, and source-release decisions must be explicit.
 
 ## Coordinator Review Before Launch
 
-Approve or amend:
+Mark must approve or amend:
 
-1. Confirm Portal `main` at `3b463851754ed61e31f565c11d6b7a9364204dce` as the proposed common base.
-2. Confirm or amend the completed Phase Brief and later provide Theo's feature review before the applicable launch gate. Factory Starter Kit source is pinned to `06646d789c82cff25cb0acd45372d85274d21750`.
+1. The correction PR based on `a7b5fad2d327518c4e6eecebad2ab2c02cea8746` and, after authorized merge, the exact new `main` SHA used as the lane base.
+2. The Phase Brief reconciliation status and handling of the missing Eduardo revised source brief.
 3. Branch/worktree names and lane-owned paths.
-4. Parent/child GitHub issue structure and reviewer assignment.
+4. Parent/child GitHub issue structure and current statuses.
 5. The three launch prompts above.
-6. Whether original visual-direction artifacts exist for PORTAL-B.
-7. Whether Mark wants a Portal `AGENTS.md` or another repository convention established separately before lane launch; none exists at current HEAD.
+6. Handling of unavailable original visual-direction evidence for PORTAL-B.
+7. Whether the new Portal `AGENTS.md` and project context spine satisfy lane preflight.
 
-Only after approval: repeat context preflight, update `00_CONTEXT_CONFIRMATION.md`, create issues and isolated worktrees, launch the lanes, and review each first outline before deeper generation.
+Only after Mark approves and authorizes merge of the correction PR:
+
+1. update `main`;
+2. record the exact merge SHA;
+3. fast-forward and verify the existing isolated worktrees;
+4. update issue status;
+5. obtain separate `LANE_LAUNCH_APPROVED`;
+6. push lane branches;
+7. start outline-only lane sessions;
+8. review each first outline before deeper generation.

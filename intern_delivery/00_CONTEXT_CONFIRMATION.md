@@ -2,86 +2,102 @@
 
 ## Status
 
-`BLOCKED_BEFORE_LANE_LAUNCH`
+`CORRECTION_REVIEW_PENDING — DO NOT LAUNCH`
 
 Execution posture: `PLANNING_ONLY`
 
-This preflight was updated on 2026-07-12 after the user confirmed the target and canonical process repositories. It does not authorize implementation, lane launch, or a Factory run.
+This record reflects the repository and workspace state verified on 2026-07-13 after Mark reviewed the initial setup. It does not authorize production implementation, a Factory run, lane launch, or merge.
 
-## Repository Confirmation
+## Repository and Source Confirmation
 
 | Item | Confirmed value |
 |---|---|
 | Target repository | `https://github.com/jburton121/Factory-Portal.git` |
-| Local target checkout | `N:\Factory-Portal-WorkSpace\Factory-Portal` |
-| Target default/current branch | `main`, tracking `origin/main` |
-| Target HEAD | `3b463851754ed61e31f565c11d6b7a9364204dce` |
-| Target working tree before this update | Clean |
+| Default branch | `main` |
+| Current reviewed correction base | `a7b5fad2d327518c4e6eecebad2ab2c02cea8746` |
+| Base provenance | Merge commit for PR #5 |
+| Correction branch | `codex/factory-portal-review-corrections` |
+| Proposed lane base | Exact `main` merge SHA produced by the Mark-approved correction PR; not known until that PR is merged |
 | Canonical process repository | `https://github.com/EduardoRemedios/factory-starter-kit.git` |
-| Local process checkout | `N:\Factory-Portal-WorkSpace\factory-starter-kit` |
-| Process branch and HEAD | `main` at `06646d789c82cff25cb0acd45372d85274d21750` |
+| Pinned process commit | `06646d789c82cff25cb0acd45372d85274d21750` |
 | Process version description | `v0.1.0-59-g06646d7` |
-| Assignment phase | `PHASE_20260712_FACTORY_GUIDE_MVP` |
+| Phase | `PHASE_20260712_FACTORY_GUIDE_MVP` |
 
-The Portal repository currently contains the assignment packet and the two `intern_delivery` planning records. It has no `AGENTS.md`, project documentation spine, production code, or Portal-specific repository convention at current HEAD.
+## Repository History and GitHub State
 
-## Files Actually Read, in Mandatory Order
+- Issues #1–#4 exist, are open, and were refreshed on 2026-07-13 to show correction review pending and all lanes not launched.
+- PR #5 merged at `a7b5fad2d327518c4e6eecebad2ab2c02cea8746` without Mark's required review, reviewers, or checks.
+- Mark reviewed the repository after that merge and requested a new correction PR.
+- Every future PR must remain draft until Mark reviews it.
+- The repository owner must not merge the correction PR or any lane PR without Mark's recorded authorization.
+- The correction branch must be published only through a draft PR; its link is recorded after GitHub creates it.
 
-1. Target `INTERN_AI_DEVELOPMENT_WORK_PACKET.md` — read completely.
-2. Canonical `AGENTS.md` — read completely.
-3. Canonical `docs/PROJECT_STATE.md` — read completely.
-4. Canonical `docs/ROADMAP.md` — read completely.
-5. Canonical `docs/Factory/ARCHITECTURE.md` — read completely.
-6. Canonical `docs/Factory/ORCHESTRATION.md` — read completely.
-7. Canonical `docs/Factory/ProductOwner/PO_PROCESS.md` — read completely.
-8. Canonical `docs/Factory/SCRATCHPAD.md` — only `## Active Pitfalls (Mandatory)` was read.
+## Local Workspace State
 
-The Phase Brief now exists, has been read completely, and has been checked against the canonical Starter Kit template and work packet:
+| Path | State |
+|---|---|
+| `N:\Factory-Portal-WorkSpace\Factory-Portal` | Correction checkout |
+| `N:\Factory-Portal-WorkSpace\Ai development Work` | Clean `main` checkout and worktree owner |
+| `N:\Factory-Portal-WorkSpace\factory-starter-kit` | Clean pinned process-source checkout |
+| `N:\Factory-Portal-A` | Clean local Lane A worktree at merged PR #5 base; not launched |
+| `N:\Factory-Portal-B` | Clean local Lane B worktree at merged PR #5 base; not launched |
+| `N:\Factory-Portal-C` | Clean local Lane C worktree at merged PR #5 base; not launched |
 
-9. `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/PHASE_BRIEF.md` — complete draft; no template placeholders remain; sponsor confirmation and formal review remain pending.
+The lane branches have no lane deliverables, no active sessions, and no remote branches. They must be fast-forwarded to the eventual correction-PR merge SHA before any approved launch.
 
-The following required phase-specific review remains absent and could not be read:
+## Files Actually Read
 
-10. `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/THEO_FEATURE_REVIEW.md` — explicitly deferred by the user; no approval is inferred.
+Portal sources read:
 
-## Confirmed Project Status
+1. `AGENTS.md` — correction version reviewed after creation.
+2. `docs/PRODUCT_CONTEXT.md`
+3. `docs/PROJECT_STATE.md`
+4. `docs/ROADMAP.md`
+5. `docs/ARCHITECTURE.md`
+6. `docs/REPOSITORY_MAP.md`
+7. `docs/VERIFICATION.md`
+8. `docs/CHANGELOG.md`
+9. `INTERN_AI_DEVELOPMENT_WORK_PACKET.md` — read completely.
+10. `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/PHASE_BRIEF.md`
+11. `intern_delivery/01_LANE_LAUNCH_PROPOSAL.md`
+12. `intern_delivery/02_MARK_REVIEW_FEEDBACK.md`
 
-- Current execution posture: `PLANNING_ONLY`.
-- Production implementation: not authorized.
-- Factory run: not initialized.
-- Lane sessions: not started.
-- Lane branches/worktrees: not created.
-- GitHub issues, pull requests, and merges: not created or performed.
-- Human sponsor Go: not present or inferred.
+Pinned Factory Starter Kit sources read in the packet-required order:
 
-## Theo Review Status
+1. `AGENTS.md`
+2. `docs/PROJECT_STATE.md`
+3. `docs/ROADMAP.md`
+4. `docs/Factory/ARCHITECTURE.md`
+5. `docs/Factory/ORCHESTRATION.md`
+6. `docs/Factory/ProductOwner/PO_PROCESS.md`
+7. `docs/Factory/SCRATCHPAD.md` — only `## Active Pitfalls (Mandatory)`
 
-`UNCONFIRMED — BLOCKING`
+## Missing or Deferred Sources
 
-`THEO_FEATURE_REVIEW.md` is absent. No approval or feature-boundary acceptance may be inferred from the assignment packet.
+- Eduardo's revised source brief: **missing and blocking full Phase Brief reconciliation**.
+- Sponsor approval of the Phase Brief: **not recorded**.
+- `THEO_FEATURE_REVIEW.md`: deferred and absent; no Theo approval is inferred.
+- Original PORTAL-B visual-direction evidence: not located.
 
-## Blocking Issues
+## Phase Brief Status
 
-1. Human sponsor confirmation of the Phase Brief is not yet recorded.
-2. `THEO_FEATURE_REVIEW.md` is deferred and absent; Theo's review status remains unconfirmed.
-3. The full mandatory pre-launch context sequence cannot be completed until the later Theo review is available.
-5. GitHub write permissions, issue templates, and reviewer-assignment capability have not been verified.
-6. The original three visual-direction artifacts for Lane B have not been located. Lane B must not claim to compare unseen artifacts.
+`PHASE_BRIEF.md` is a useful working draft but is explicitly non-canonical. Mark reported that the revised sponsor source expects delivery of an internal MVP, while the merged draft narrowed the outcome to preparing an MVP definition. The correction draft restores the full-phase MVP delivery outcome while preserving the current assignment's `PLANNING_ONLY` boundary.
 
-## Human Confirmations Still Required
+Full reconciliation remains blocked until Eduardo's revised source brief is provided and sponsor approval is recorded.
 
-1. Eduardo must confirm the human sponsor role and approve or amend the Phase Brief, unless the canonical ownership is changed explicitly.
-2. Mark must confirm reviewer and sponsor ownership from the Phase Brief.
-3. Mark must accept Portal `main` at `3b463851754ed61e31f565c11d6b7a9364204dce` as the common lane base, or identify another reviewed base.
-4. Mark must approve or amend the branches, worktrees, allowed paths, deliverables, issue structure, and launch prompts in `intern_delivery/01_LANE_LAUNCH_PROPOSAL.md`.
-5. Mark must identify the original visual-direction artifacts or accept their absence as a Lane B blocker.
+## Verification Status
 
-## Preflight Command Status
+- Correction documentation: use `git diff --check`, changed-path inspection, source-pin verification, and the checks in `docs/VERIFICATION.md`.
+- `knowledge_lint`: not run; no compatible Portal Factory run has been initialized.
+- Context recall: not run; no PO sprint brief or Factory run is being drafted.
+- `stage-lint`: not applicable; no Factory stage exists.
+- `pack-lint`: not applicable; no Factory pack exists.
 
-- `bash scripts/knowledge_lint.sh`: not run. It is mandatory before Stage A of an authorized Factory run; no run is initialized, and the Portal target does not contain this script.
-- Context recall: not run. No PO sprint brief or Factory run is being drafted, and phase-specific binding sources are missing.
-- Stage lint and pack lint: not applicable because no Factory stage or pack exists.
+## Blocking Decisions
 
-## Required Decision
-
-Review the completed draft `PHASE_BRIEF.md` and `intern_delivery/01_LANE_LAUNCH_PROPOSAL.md`. `THEO_FEATURE_REVIEW.md` is deferred for now, but its absence records no approval. Lane launch remains subject to the work packet's canonical pre-launch requirements and explicit setup review.
+1. Provide Eduardo's revised source brief for exact reconciliation.
+2. Update GitHub issues #1–#4 to reflect PR #5, the correction PR, and current blockers.
+3. Mark must review the draft correction PR and explicitly approve or request changes.
+4. The correction PR must remain draft and unmerged until Mark authorizes merge.
+5. After authorized merge, record the exact new `main` SHA and fast-forward all lane worktrees to it.
+6. Mark must separately authorize lane launch.
