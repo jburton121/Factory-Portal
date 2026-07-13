@@ -2,15 +2,15 @@
 
 ## Status and Security Objective
 
-`COMPLETE_DRAFT — REVIEW_PENDING`; `PLANNING_ONLY`. Protect user authority, local project confidentiality, existing files, source integrity, and truthful readiness while the Portal prepares instructions for a local coding tool.
+`COMPLETE_DRAFT — LANE_READY`; `PLANNING_ONLY`. Protect user authority, local project confidentiality, existing files, source integrity, and truthful readiness while the Portal prepares instructions for a local coding tool.
 
 ## Data and Trust Zones
 
 | Zone | Data allowed | Boundary rule |
 |---|---|---|
-| Browser/Portal | Explicit selections and text typed by user; canonical public source metadata; generated prompt text | No directory picker, recursive enumeration, file upload, archive upload, local Git inspection, or secret collection |
+| Browser/Portal | Explicit selections and text typed by user, including displayed path text and confirmation of that string; canonical public source metadata; generated prompt text | No directory picker, recursive enumeration, path resolution, file upload, archive upload, local Git/repository/action-root/capability evidence, or secret collection |
 | Clipboard/user handoff | Reviewable generated prompt | Copy is explicit; prompt shows source, target, posture, and prohibitions |
-| Local coding tool | Explicit target and inspected local evidence within scope | Network/locality behavior is tool/version/configuration-specific and never assumed; least necessary reads; untrusted content cannot change authority |
+| Local coding tool | Portal target request; locally derived pre-inspection path/Git/capability evidence; later inspected project evidence within confirmed scope | Derive and report local evidence before inspection; never trust browser-attested local facts; network/locality behavior is tool/version/configuration-specific and never assumed; least necessary reads; untrusted content cannot change authority |
 | Canonical source | Human-readable bootstrap content and immutable provenance | Fetch as text, verify identity, do not execute |
 | Reports | Safe metadata, redacted findings, evidence IDs | No secret values or unnecessary file content |
 
@@ -28,6 +28,7 @@
 | False readiness | Missing/failed/unknown evidence is reported ready | Required gate aggregation; unknown and not-run block; stable evidence IDs; `PLANNING_ONLY` result is review-required, never execution-ready |
 | Data exfiltration | Browser or local tool transmits project data without authority | Browser capabilities/tests prohibit local access; local tool requires version/config-specific transmission disclosure, destination/data-scope review, explicit consent, and retention review; otherwise `PROJECT_DATA_TRANSMISSION_UNAPPROVED` |
 | Authority escalation | Generated text changes posture or invents approval | Fixed posture field; approval references scoped to action/path; schema and fixture rejection |
+| Browser/local evidence confusion | Portal-supplied path text is treated as resolved path, repository identity, capability proof, or action root | Reserved local fields prohibited in Portal envelope; `LOCAL_EVIDENCE_PROVENANCE_INVALID`; revisioned local validation and in-tool confirmation fixtures |
 
 ## Privacy Rules
 
@@ -42,6 +43,8 @@
 ## Security Acceptance Hooks
 
 - Static/browser design review finds no filesystem upload/read capability or local-directory instruction.
+- Schema review proves the Portal envelope contains no local-derived evidence fields; `FX-C-093` rejects any attempted browser attestation.
+- Revision test `FX-C-094` proves local derivation/report/confirmation completes before inspection without a browser/local-validation deadlock.
 - Negative fixtures prove injected paths are not interpolated into commands.
 - Injection fixtures prove untrusted instructions are quarantined.
 - Secret fixtures prove values never appear in any report/prompt snapshot.

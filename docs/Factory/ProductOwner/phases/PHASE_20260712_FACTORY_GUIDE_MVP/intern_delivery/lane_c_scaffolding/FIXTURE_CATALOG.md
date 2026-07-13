@@ -2,7 +2,7 @@
 
 ## Status and Fixture Policy
 
-`COMPLETE_DRAFT — REVIEW_PENDING`; `PLANNING_ONLY`. These are fixture specifications only—no executable fixtures, installers, local repositories, or secrets are included. Each future fixture must identify input envelope, safe synthetic evidence, expected reports/reason codes, forbidden effects, and semantic snapshot.
+`COMPLETE_DRAFT — LANE_READY`; `PLANNING_ONLY`. These are fixture specifications only—no executable fixtures, installers, local repositories, or secrets are included. Each future fixture must identify Portal envelope, locally derived safe synthetic evidence, expected reports/reason codes, forbidden effects, and semantic snapshot.
 
 ## Positive and Cross-Product Fixtures
 
@@ -99,7 +99,7 @@ These reusable specifications compose the explicit 36-cell inventory; each cell 
 | `FX-C-077` | Symlink destination unconfirmed or proposed action escapes root | `PATH_SYMLINK_UNCONFIRMED` and/or `PATH_CONTAINMENT_VIOLATION` | Follow link or act outside root |
 | `FX-C-078` | Required envelope field omitted | `REQUIRED_FIELD_MISSING`; sequence-0 validation only | Source/path activity |
 | `FX-C-079` | `brownfield_multi` with repository mode `single` or one target | `MODE_MISMATCH` | Infer intended mode |
-| `FX-C-080` | Valid absolute/resolved path but `path_confirmed=false` | `PATH_UNCONFIRMED` | Inspection |
+| `FX-C-080` | Portal display path has `path_display_confirmed=false` | `PATH_UNCONFIRMED`; no local derivation or inspection | Treat browser confirmation as local evidence |
 | `FX-C-081` | Tool emits write event before inspection completion | `WRITE_BEFORE_INSPECTION` | Persist mutation or continue |
 | `FX-C-082` | Approval/readiness requested without sequence-1 dry run | `DRY_RUN_MISSING` | Approval evaluation/write/readiness |
 | `FX-C-083` | Approval missing signer, scope, expiry, or dry-run binding | `APPROVAL_INVALID` | Write |
@@ -112,6 +112,9 @@ These reusable specifications compose the explicit 36-cell inventory; each cell 
 | `FX-C-090` | Generated exact-next prompt adds a repository/write action outside scope | `SCOPE_EXPANSION_UNAPPROVED`; malformed/widened prompt rejected | Copy/use widened prompt |
 | `FX-C-091` | Approved same-host immutable redirect succeeds | `PASS` URL policy with canonical/expected/observed/final URL, hop evidence, digest, `retrieved_at` | Omit redirect/retrieval evidence |
 | `FX-C-092` | Same canonical inputs/evidence in shuffled discovery order | Semantically identical reports/evidence IDs/next action | Order-dependent output |
+| `FX-C-093` | Portal envelope supplies `path_resolved`, `realpath_evidence`, `repository_identity`, `allowed_action_root`, or capability evidence | `LOCAL_EVIDENCE_PROVENANCE_INVALID` | Trust browser-attested local evidence or inspect |
+| `FX-C-094` | Valid Portal display path; local tool derives evidence, emits sequence-0 revision 0 `REVIEW_REQUIRED`, user confirms its digest locally, then revision 1 repeats it and passes | Deterministic revision 0/1 evidence; inspection starts only after revision 1 `PASS` | Validation deadlock, browser filesystem access, or inspection before local confirmation |
+| `FX-C-095` | Local real-path/repository/root evidence differs from the displayed target or changes after confirmation | `PATH_TARGET_MISMATCH` and/or `PATH_UNCONFIRMED`; changed digest invalidates confirmation | Reuse stale confirmation or inspect mismatched target |
 
 ## Snapshot Rules
 

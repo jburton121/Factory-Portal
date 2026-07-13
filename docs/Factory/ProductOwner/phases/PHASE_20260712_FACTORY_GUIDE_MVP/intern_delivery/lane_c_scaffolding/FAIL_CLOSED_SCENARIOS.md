@@ -2,7 +2,7 @@
 
 ## Status and Common Response
 
-`COMPLETE_DRAFT — REVIEW_PENDING`; `PLANNING_ONLY`. Every trigger stops the affected operation and records stable reason codes, safe evidence, zero unapproved changed paths, preserved posture, and one recovery action. The overall result is `BLOCKED` unless the only trigger is URL delivery failure and the source-identical embedded fallback passes immutable identity/digest validation; that case records the URL failure and resumes from the visible fallback. The tool must not guess, silently substitute, install, overwrite, or claim readiness.
+`COMPLETE_DRAFT — LANE_READY`; `PLANNING_ONLY`. Every trigger stops the affected operation and records stable reason codes, safe evidence, zero unapproved changed paths, preserved posture, and one recovery action. The overall result is `BLOCKED` unless the only trigger is URL delivery failure and the source-identical embedded fallback passes immutable identity/digest validation; that case records the URL failure and resumes from the visible fallback. The tool must not guess, silently substitute, install, overwrite, or claim readiness.
 
 ## Stable Reason Codes
 
@@ -17,7 +17,8 @@
 | `PATH_OS_MISMATCH` | Syntax conflicts with selected OS | Before inspection | Selected OS and safe path shape; correct input |
 | `PATH_SERIALIZATION_INVALID` | CR/LF, NUL, control character, shell substitution, unresolved variable, backtick, or ambiguous metacharacter | Before any interpolation/inspection | Character classes and target ID only; supply inert filesystem path |
 | `PATH_TRAVERSAL_AMBIGUOUS` | URI-like input or unresolved `.`/`..` traversal | Before inspection | Safe path shape; provide resolved filesystem path and reconfirm |
-| `PATH_UNCONFIRMED` | Absolute/resolved target lacks explicit confirmation | Before inspection | Target ID and confirmation state; display and confirm |
+| `PATH_UNCONFIRMED` | Portal display text is unconfirmed or the current locally derived evidence digest lacks confirmation inside the local tool | Before inspection | Target ID, confirmation zone, and safe digest/state; display and confirm in the correct zone |
+| `LOCAL_EVIDENCE_PROVENANCE_INVALID` | Portal envelope supplies reserved local-evidence fields, or local evidence lacks local-tool provenance | Before local metadata is trusted or project inspection | Reserved field names and claimed producer zone only; remove browser-attested values and derive/report them locally |
 | `PATH_TARGET_MISMATCH` | Resolved/actual target differs from confirmed target | Before further inspection or write | Display and normalized safe paths; reconfirm exact target |
 | `PATH_SYMLINK_UNCONFIRMED` | Symlink/junction destination unresolved or not reconfirmed | Before inspection | Link and safe destination metadata; resolve/display/reconfirm |
 | `PATH_DUPLICATE_TARGET` | Multi-repo targets resolve to same path/identity | Before inspection | Conflicting target IDs; remove/repair duplicate |
@@ -55,7 +56,7 @@
 
 ### Paths and conflicts
 
-Path validation occurs before local inspection. The tool rejects unsafe serialization, evaluates no shell substitutions, displays exact input and resolved realpath, and requires confirmation. Every multi-repo target is checked independently for absolute/resolved form, identity, uniqueness, non-overlap, action-root containment, and symlink/junction destination. Conflict detection is limited to explicitly approved inspection scope. A conflict report never authorizes replacement. “Merge,” “adapt,” and “overwrite” are distinct proposed actions and each affected path is explicit.
+The Portal supplies only request-scoped target ID, displayed path text, and confirmation of that displayed string. It cannot supply real-path, repository, action-root, local-confirmation, or capability evidence. Before project inspection, the local tool rejects unsafe serialization, evaluates no shell substitutions, performs only bounded path/filesystem/Git metadata discovery, derives and reports real path, link/junction evidence, repository identity, target match, and a no-broader-than-target action root, then requires confirmation of the exact evidence digest inside the local tool. Every multi-repo target is checked independently for absolute/resolved form, identity, uniqueness, non-overlap, containment, and link destination. Conflict detection is limited to the locally confirmed inspection scope. A conflict report never authorizes replacement. “Merge,” “adapt,” and “overwrite” are distinct proposed actions and each affected path is explicit.
 
 ### Source availability and drift
 
@@ -79,7 +80,7 @@ Embedded fallback repairs URL delivery only. If a tool/version cannot prove safe
 
 ### Ordering, approval, reporting, and transmission
 
-Sequence-0 validation precedes source/path work; completed inspection precedes dry run; dry run precedes approval evaluation; valid matching approval precedes any future authorized write. Any inversion stops. Report schema/status/sequence failures stop downstream use. Scope expansion never inherits approval. No local-tool network safety is assumed: project-data transmission requires prior disclosure, explicit consent, retention review, approved destination/data scope, and evidence; absence fails closed.
+Revisioned sequence-0 validation precedes project inspection: envelope validation precedes bounded local metadata derivation; derived evidence is reported `REVIEW_REQUIRED`; local confirmation of the current digest precedes the final sequence-0 `PASS`. Completed project inspection then precedes dry run; dry run precedes approval evaluation; valid matching approval precedes any future authorized write. Any inversion stops. Report schema/status/sequence/revision failures stop downstream use. Scope expansion never inherits approval. No local-tool network safety is assumed: project-data transmission requires prior disclosure, explicit consent, retention review, approved destination/data scope, and evidence; absence fails closed.
 
 ## Recovery Invariants
 

@@ -2,7 +2,7 @@
 
 ## Status and Scope
 
-`COMPLETE_DRAFT — REVIEW_PENDING`; `PLANNING_ONLY`. This specifies future verification hooks; it does not claim application tests, Factory validators, independent Red Team, or executable fixtures were run.
+`COMPLETE_DRAFT — LANE_READY`; `PLANNING_ONLY`. The Lane C planning artifacts completed an independent Red Team review, correction recheck, and coordinator completion review. This strategy still does not claim that application tests, Factory validators, live tool conformance, or executable fixtures were run.
 
 ## Verification Tiers
 
@@ -18,7 +18,8 @@
 
 | Requirement | Primary proof |
 |---|---|
-| Absolute target path and target match | V1 schema rules; `FX-C-010`–`014`; OS matrix |
+| Portal/local target evidence separation | Portal-envelope reserved-field scan; local-evidence provenance check; revisioned sequence-0 proof; `FX-C-093`–`095` |
+| Absolute target path and target match | Local-tool output schema; `FX-C-010`–`014`, `093`–`095`; OS matrix |
 | Safe path serialization and multi-repo scope | `FX-C-073`–`077`; CR/LF/NUL/substitution/URI/traversal rejection; per-target absolute/confirmed/resolved/unique/non-overlap/containment/symlink assertions |
 | Inspect before write and dry run | Ordered event assertion: validate → confirm → inspect → dry run → review; no write event before gate |
 | Conflict detection/no overwrite | Conflict snapshots; empty changed-path list; synthetic file hash unchanged |
@@ -40,7 +41,7 @@
 Implementation verification must demonstrate, not merely state:
 
 1. no `<input type="file">`, directory picker, File System Access API, drag/drop file ingestion, archive upload, or local Git bridge is present in the launch flow;
-2. generated network requests contain no target file content, file list, directory handle, absolute local path unless the user explicitly typed that path as prompt text, or secret value;
+2. generated network requests contain no target file content, file list, directory handle, locally resolved path, repository identity, action root, real-path evidence, or secret value; the only permitted path value is text explicitly typed by the user for prompt handoff;
 3. browser permissions requested by the flow exclude local filesystem access;
 4. blocked/malicious interactions cannot activate an upload or local-read path;
 5. prompt copy uses only the rendered prompt model and preserves blockers/provenance/posture.
@@ -54,7 +55,7 @@ Expected evidence: static search results, component/control inventory, browser p
 - Reason codes, evidence, paths, conflicts, and gates have defined ordering.
 - Equivalent URL and embedded payloads yield equivalent semantic prompt bodies/source identity.
 - A retry retains unresolved prior blockers until evidence marks them resolved.
-- Sequence 0 is always `validation`; a valid sequence-1 dry run is mandatory before approval/write/readiness.
+- Sequence 0 is always `validation`; revisions are deterministic, `REVIEW_REQUIRED` permits only in-tool confirmation, and only the latest `PASS` unlocks inspection; a valid sequence-1 dry run remains mandatory before approval/write/readiness.
 - Every report type uses only its allowed status and the same `exact_next` object.
 - Evidence IDs derive from the canonical redacted evidence tuple; discovery order cannot change them.
 - Exact-next priority is fixed; simultaneous blockers remain in `preserved_blockers`; prompt text cannot widen allowed scope.
@@ -81,8 +82,8 @@ The correction review additionally requires exact, reproducible static checks:
 - **Code check:** every required stable reason code is defined once in `FAIL_CLOSED_SCENARIOS.md` and referenced by at least one fixture or contract assertion.
 - **Fixture check:** fixture IDs are unique; every Red Team scenario has an expected code/result and forbidden effect.
 - **Matrix check:** exactly 36 unique `MC-` rows cover every tool × OS × mode × delivery tuple once and reference defined proof fixtures.
-- **Schema check:** source URL/retrieval fields, sequence-0 validation, allowed per-report statuses, stable evidence IDs, and canonical `exact_next` exist; deprecated exact-next field names do not.
-- **Path check:** all unsafe serialization classes and every per-target multi-repo absolute/confirmed/resolved/unique/non-overlap/containment/symlink rule are present with codes and fixtures.
+- **Schema check:** Portal inputs exclude local capability/path/repository/root/retrieval observations; local-tool validation outputs contain them with provenance; revisioned sequence-0 statuses, stable evidence IDs, and canonical `exact_next` exist; deprecated exact-next field names do not.
+- **Path check:** all unsafe serialization classes and every locally derived per-target multi-repo absolute/locally-confirmed/resolved/unique/non-overlap/containment/symlink rule are present with codes and fixtures; `FX-C-093`–`095` prove browser separation and no validation deadlock.
 - **Git diff check:** only the eight Lane C Markdown files change and `git diff --check` reports no whitespace error.
 
 `knowledge_lint`, `stage-lint`, and `pack-lint` are not applicable because no Factory run/stage/pack exists. The independent correction recheck and coordinator completion review passed; Lane C is `LANE_READY` for cross-lane planning integration only.

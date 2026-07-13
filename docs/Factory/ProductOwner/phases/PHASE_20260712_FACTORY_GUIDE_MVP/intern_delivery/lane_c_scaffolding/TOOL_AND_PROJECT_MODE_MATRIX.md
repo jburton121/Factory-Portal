@@ -2,13 +2,13 @@
 
 ## Status and Coverage Rule
 
-`COMPLETE_DRAFT — REVIEW_PENDING`; `PLANNING_ONLY`. The supported cross-product is 3 tools × 2 operating systems × 3 project modes × 2 delivery methods = 36 combinations. Every combination inherits the common contract; the orthogonal tables below define all permitted variation without duplicating safety rules.
+`COMPLETE_DRAFT — LANE_READY`; `PLANNING_ONLY`. The supported cross-product is 3 tools × 2 operating systems × 3 project modes × 2 delivery methods = 36 combinations. Every combination inherits the common contract; the orthogonal tables below define all permitted variation without duplicating safety rules.
 
 ## Tool Matrix
 
 | Tool | Allowed variation | Required invariant | Evidence still needed |
 |---|---|---|---|
-| Codex | Product-specific copy/paste or workspace-opening guidance | User launches local tool; exact path confirmation; inspect-before-write; deterministic reports; no authority upgrade | Version-specific minimum capability checklist and network/retention disclosure |
+| Codex | Product-specific copy/paste or workspace-opening guidance | User launches local tool; tool derives/reports path/repository/root evidence and obtains local confirmation before inspection; deterministic reports; no authority upgrade | Version-specific minimum capability checklist and network/retention disclosure |
 | Claude Code | Tool-specific session/path wording | Same common prompt fields, reason codes, order, and no-overwrite behavior | Version-specific minimum capability checklist and network/retention disclosure |
 | Cursor | Editor/workspace wording and visible prompt-placement guidance | Same common prompt fields, reason codes, order, and no browser filesystem claim | Version-specific minimum capability checklist and network/retention disclosure |
 
@@ -21,7 +21,7 @@ An unknown tool produces `TOOL_UNSUPPORTED`. A named tool/version without eviden
 | Windows | Drive-rooted path such as `C:\work\product` or an explicitly supported absolute UNC path | OS selection matches syntax; quoting is literal; normalized path matches confirmed target; no shell expansion | Relative path, macOS form, unresolved `%VAR%`, command substitution, ambiguous slash conversion |
 | macOS | Rooted POSIX path such as `/Users/name/work/product` | OS selection matches syntax; resolve then reconfirm `~`/symlinks; normalized path matches confirmed target | Relative path, Windows drive form, unresolved `$VAR`, command substitution, unconfirmed symlink destination |
 
-No automatic path conversion is permitted. A proposed normalization is displayed and reconfirmed before inspection.
+No automatic path conversion is permitted. The Portal supplies display text only. The selected local tool derives normalization/real-path evidence, displays the ordered evidence/digest, and obtains confirmation inside the local tool before inspection.
 
 ## Project-Mode Matrix
 
@@ -43,7 +43,7 @@ No automatic path conversion is permitted. A proposed normalization is displayed
 For each of the 36 combinations, verification must assert:
 
 1. supported tool and OS are named;
-2. OS-correct absolute target path is present and confirmed;
+2. Portal target ID/display text/display confirmation are present, and the local tool derives and locally confirms OS-correct real path, repository identity when applicable, and bounded action root before inspection;
 3. selected mode gate and required evidence are present;
 4. URL or source-identical fallback identity is verifiable;
 5. inspection precedes dry run and any write-capable approval;
