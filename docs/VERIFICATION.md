@@ -48,6 +48,14 @@ For every lane, confirm:
 - writes restricted to the lane-owned path;
 - remote branch and draft PR created only after launch approval.
 
+Approved common base for the current lane launch:
+
+```text
+3c6aea4fa6e3fc8c07e51cfef227a9d5e3664b43
+```
+
+Remote lane branches were created only after the launch decision was relayed on 2026-07-13. A lane draft PR is not required until that lane has a reviewable outline commit.
+
 ## Factory Validator Status
 
 - `knowledge_lint`: not applicable until a compatible Factory run/context is initialized; no run exists.

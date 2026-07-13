@@ -24,10 +24,20 @@
 | Draft-only, Mark-reviewed PR rule | Addressed in repository context; GitHub enforcement remains procedural |
 | Lane base correction | Addressed as post-correction merge-SHA gate |
 | Context confirmation refresh | Addressed in correction branch |
-| Phase Brief outcome widening | Addressed provisionally from Mark's review |
-| Full Eduardo source reconciliation | `BLOCKING` — revised source brief not available locally or in GitHub |
+| Phase Brief outcome widening | Addressed and approved for the planning lanes |
+| Full Eduardo source reconciliation | Source unavailable; waived as a planning-lane blocker without being treated as reviewed |
 | Portal `AGENTS.md` and context spine | Addressed in correction branch |
 | Issue #1–#4 live updates | Addressed on GitHub on 2026-07-13 |
-| Draft correction PR | Open as PR #6 |
-| Mark review of correction PR | Pending on PR #6 |
-| Lane launch | Prohibited |
+| Correction PR | PR #6 merged at `3c6aea4fa6e3fc8c07e51cfef227a9d5e3664b43` |
+| Mark review of correction PR | Review waived in the decision relayed by Jack |
+| Lane launch | Approved for PORTAL-A/B/C planning |
+
+## Subsequent Decision Record — 2026-07-13
+
+Repository owner Jack relayed that Mark did not require review of the correction changes and that this decision includes:
+
+- approval of the Phase Brief for the three planning lanes;
+- waiver of Eduardo's missing revised source brief as a blocker for this planning assignment; and
+- approval to launch PORTAL-A, PORTAL-B, and PORTAL-C.
+
+This decision does not authorize production implementation, a Factory run, or future merges. The missing Eduardo source remains unavailable and must not be described as reviewed.

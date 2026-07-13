@@ -1,10 +1,11 @@
 # Phase Brief — Factory Guide MVP
 
-> **Document status:** `WORKING_DRAFT — NON_CANONICAL`
-> **Reconciliation status:** Eduardo's revised source brief is not available in the repository or workspace. This draft must not be treated as canonical or sponsor-approved until it is reconciled and approval is recorded.
+> **Document status:** `APPROVED FOR PORTAL-A/B/C PLANNING — PLANNING_ONLY`
+> **Approval record:** On 2026-07-13, repository owner Jack relayed Mark's approval of this Phase Brief and the three planning lanes.
+> **Source-waiver record:** Eduardo's revised source brief is not available. Mark's waiver, as relayed by Jack, makes that missing revision non-blocking for this planning assignment; this document does not claim the missing source was reviewed.
 
 > **Author:** Jack Burton
-> **Human sponsor:** Eduardo — default recorded by the work packet; confirmation pending
+> **Human sponsor:** Eduardo — default recorded by the work packet; missing revised brief waived as a planning-lane blocker by the recorded reviewer decision
 > **Date:** 2026-07-12
 > **Phase ID:** `PHASE_20260712_FACTORY_GUIDE_MVP`
 > **Track:** Factory Portal Project
@@ -24,7 +25,7 @@ The Portal should guide users through the decisions and context required for:
 
 By the end of the full phase, authorized work should produce a usable internal MVP whose product content, responsive experience, accessibility behavior, scaffolding boundary, safety controls, fixtures, and verification evidence satisfy the approved Factory plan.
 
-The current intern assignment and three proposed lanes prepare the planning contracts for that delivery. They remain `PLANNING_ONLY` and do not authorize production implementation.
+The current intern assignment and three authorized lanes prepare the planning contracts for that delivery. They remain `PLANNING_ONLY` and do not authorize production implementation.
 
 ## Current State
 
@@ -293,16 +294,16 @@ The process must halt when a material repository or ownership boundary remains u
 
 ## Review and Approval Status
 
-- **Phase Brief status:** WORKING_DRAFT — NON_CANONICAL
-- **Eduardo source reconciliation:** BLOCKED — revised source brief not available
-- **Human sponsor approval:** NOT YET RECORDED
-- **Theo feature review:** PENDING
-- **Mark lane-setup review:** PENDING
+- **Phase Brief status:** APPROVED FOR PORTAL-A/B/C PLANNING
+- **Eduardo source reconciliation:** WAIVED AS A PLANNING-LANE BLOCKER — source remains unavailable and unreviewed
+- **Approval evidence:** Mark decision relayed by repository owner Jack on 2026-07-13
+- **Theo feature review:** DEFERRED AND ABSENT — no Theo approval is inferred
+- **Mark lane-setup review:** REVIEW WAIVED; SETUP AND LANE LAUNCH APPROVED
 - **Factory planning-pack review:** NOT STARTED
 - **Execution authorization:** NOT GRANTED
 - **Current posture:** PLANNING_ONLY
 
-The absence of a completed Theo feature review does not authorize the team to infer approval. Lane launch and later Factory stages must follow the applicable review gates.
+The recorded lane-launch decision permits only the three `PLANNING_ONLY` lanes. It does not infer Theo approval, authorize a Factory run, authorize production implementation, or waive later Factory planning-pack and human-Go gates.
 
 ## Success Looks Like
 
