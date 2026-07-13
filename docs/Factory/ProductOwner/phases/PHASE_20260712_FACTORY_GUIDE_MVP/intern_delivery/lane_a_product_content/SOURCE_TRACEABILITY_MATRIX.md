@@ -1,102 +1,128 @@
-# PORTAL-A Source Traceability Matrix — Outline Review Draft
+# PORTAL-A Source Traceability Matrix
 
 ## Control Record
 
 | Field | Value |
 |---|---|
-| Status | `OUTLINE_REVIEW_DRAFT` — coordinator approval required before deep drafting |
-| Posture | `PLANNING_ONLY` |
-| Lane | `PORTAL-A` — product, content, and information architecture |
+| Status | `COMPLETE_DRAFT — LANE_READY` |
+| Lane posture | `PLANNING_ONLY` |
 | Branch | `codex/factory-portal-lane-a-content` |
-| Common base | `f3586d46ba1268a795acecf0d45405694c6ca235` (coordinator-provided final base; GitHub issue #2) |
-| Canonical process source | `EduardoRemedios/factory-starter-kit` |
-| Immutable source pin | `06646d789c82cff25cb0acd45372d85274d21750` (`v0.1.0-59-g06646d7`) |
+| Reviewed common base | `9213bef7550bf2e3d9c6e94d157969ed791860d2` |
+| Canonical process repository | `https://github.com/EduardoRemedios/factory-starter-kit` |
+| Immutable process pin | `06646d789c82cff25cb0acd45372d85274d21750` (`v0.1.0-59-g06646d7`) |
 | Phase | `PHASE_20260712_FACTORY_GUIDE_MVP` |
 
-This file is the single pre-deep-draft outline requested for Lane A. It is not the completed traceability matrix and does not mark the lane `LANE_READY`.
+This matrix is the authority index for Lane A. Downstream artifacts cite the trace IDs below; each trace ID resolves to its provenance type and exact evidence here. Portal requirements are not presented as canonical Starter Kit process merely because they are compatible with it.
 
-## Authority and Classification Contract
+## Classification Rules
 
-Planned normative content will carry a source ID tied to the immutable source pin, or one explicit classification: `BLOCKING`, `NON_BLOCKING`, or `INFERENCE`. Human decisions will cite their recorded decision evidence. The lane will not present an unavailable or unreviewed source as reviewed.
+| Classification | Meaning |
+|---|---|
+| `SOURCED` | The claim is present in an identified source. Its separate `Provenance` value says whether that source is a Portal project requirement or canonical Starter Kit process. |
+| `HUMAN_DECISION` | The claim records an authorized human decision already preserved in repository evidence. |
+| `INFERENCE` | A proposed planning choice consistent with sources but not required by them. |
+| `NON_BLOCKING` | An unresolved item that can be deferred without weakening this planning contract. |
+| `BLOCKING` | Missing evidence or a decision that prevents the affected claim or transition. |
 
-Current source posture:
+No `INFERENCE` becomes normative until coordinator/integration review accepts it. A waiver of a missing source does not reveal or approve that source's contents.
 
-- Eduardo's revised source brief remains unavailable. Its absence is waived as a planning-lane blocker, but the revision was not reviewed.
-- `THEO_FEATURE_REVIEW.md` is absent and Theo approval is not inferred.
-- The Phase Brief is approved only for the three planning lanes.
-- No Factory run, production implementation, execution prompt, or merge is authorized.
+## Provenance Types
 
-## Planned Source Registry
+| Provenance | Meaning |
+|---|---|
+| `PORTAL_REQUIREMENT` | A requirement for this Portal assignment, sourced from the approved Phase Brief, work packet, Portal context, architecture, or lane launch record. It is not claimed to be a canonical Starter Kit rule. |
+| `STARTER_PROCESS` | A process rule stated directly in the pinned Factory Starter Kit. |
+| `HUMAN_DECISION` | A recorded project-specific human decision with durable evidence. |
+| `PLANNING_PROPOSAL` | A Lane A inference or unresolved planning choice; it is not authoritative until reviewed. |
 
-| Source ID | Source | Planned use |
+## Source Registry
+
+| Source ID | Repository and immutable version | Exact path and relevant section |
 |---|---|---|
-| `PORTAL-PB` | Portal `PHASE_BRIEF.md`, approved planning version at the common base | Phase goal, scope, audiences, modes, gates, constraints, sprint budget, success outcomes |
-| `PORTAL-WP` | Portal `INTERN_AI_DEVELOPMENT_WORK_PACKET.md`, especially §§2–3, 7, 10, and 14–17 | Lane outputs, quality bar, product contract, integration expectations, handoff rules |
-| `PORTAL-CTX` | Portal context spine and `intern_delivery/00_CONTEXT_CONFIRMATION.md` | Current decisions, posture, missing sources, repository boundary |
-| `SK-AGENTS` | Starter Kit `AGENTS.md` at `06646d7` | Guardrails, uncertainty handling, Factory preconditions |
-| `SK-ARCH` | Starter Kit `docs/Factory/ARCHITECTURE.md` at `06646d7` | Factory Core versus Portal/project-adapter boundary and source-of-truth rule |
-| `SK-ORCH` | Starter Kit `docs/Factory/ORCHESTRATION.md` at `06646d7` | Planning-first order, `PLANNING_ONLY`, execution authorization, human gate |
-| `SK-PO` | Starter Kit `docs/Factory/ProductOwner/PO_PROCESS.md` at `06646d7` | Phase/sprint authority, budget, brief review, escalation boundaries |
-| `DECISION-MARK` | Recorded Mark decisions relayed by Jack and reflected in the common base / issue #2 | Planning-lane approval and missing-revision waiver only |
+| `PB` | Factory Portal at base `9213bef7550bf2e3d9c6e94d157969ed791860d2` | `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/PHASE_BRIEF.md`: Phase Goal; Approximate Scope; Hard Constraints; Sprint Budget; PO Authority Notes; Entry Readiness Requirements; Review and Approval Status |
+| `WP` | Factory Portal at base `9213bef7550bf2e3d9c6e94d157969ed791860d2` | `INTERN_AI_DEVELOPMENT_WORK_PACKET.md`: §§2–3; §4.2; §§7.1–7.4; §10; §§14–17 |
+| `PC` | Factory Portal at base `9213bef7550bf2e3d9c6e94d157969ed791860d2` | `docs/PRODUCT_CONTEXT.md`: Product Purpose; Intended Audiences; Project Modes; Core Product Contract; Source Classification |
+| `PA` | Factory Portal at base `9213bef7550bf2e3d9c6e94d157969ed791860d2` | `docs/ARCHITECTURE.md`: System Boundary; Trust Boundary; Architectural Constraints |
+| `CTX` | Factory Portal at base `9213bef7550bf2e3d9c6e94d157969ed791860d2` | `intern_delivery/00_CONTEXT_CONFIRMATION.md`: Missing or Deferred Sources; Phase Brief Status; Launch Decision Record |
+| `LAUNCH` | Factory Portal at base `9213bef7550bf2e3d9c6e94d157969ed791860d2` | `intern_delivery/01_LANE_LAUNCH_PROPOSAL.md`: Common Allowed and Forbidden Scope; PORTAL-A Launch Prompt |
+| `SK-A` | Starter Kit `06646d789c82cff25cb0acd45372d85274d21750` | `AGENTS.md`: §3 Hard Guardrails; §4 Factory Run Preconditions; §6 When Uncertain |
+| `SK-ARCH` | Starter Kit `06646d789c82cff25cb0acd45372d85274d21750` | `docs/Factory/ARCHITECTURE.md`: Layer Model; Source-Of-Truth Rule; Non-Goals |
+| `SK-ORCH` | Starter Kit `06646d789c82cff25cb0acd45372d85274d21750` | `docs/Factory/ORCHESTRATION.md`: §§0.1, 0.3, 0.5, 0.9; §§4–7 |
+| `SK-PO` | Starter Kit `06646d789c82cff25cb0acd45372d85274d21750` | `docs/Factory/ProductOwner/PO_PROCESS.md`: §§0.1–0.2; §§1–3 |
+| `SK-PIT` | Starter Kit `06646d789c82cff25cb0acd45372d85274d21750` | `docs/Factory/SCRATCHPAD.md`: `## Active Pitfalls (Mandatory)`, `FP-001` |
 
-Deep drafting will add section-level references and claim IDs; it will not cite branch tips where an immutable commit is available.
+## Normative Claims
 
-## Seven-Deliverable Outline and Source Map
+| Trace ID | Classification | Provenance | Normative claim | Exact evidence |
+|---|---|---|---|---|
+| `A-NORM-001` | `SOURCED` | `PORTAL_REQUIREMENT` | Present the Portal as a human-facing guide and prompt-preparation experience, not as Factory Core or a replacement for it. | `PB` Phase Goal and Hard Constraint 2; `WP` §§3 and 7.4 |
+| `A-NORM-002` | `SOURCED` | `PORTAL_REQUIREMENT` | Lead with the user's next decision, use plain language, and reveal deeper process detail progressively. | `WP` §§3.1–3.2 and 7.1; `PC` Core Product Contract |
+| `A-NORM-003` | `SOURCED` | `PORTAL_REQUIREMENT` | Keep human authority visible at consequential decisions and never invent agreement, rationale, ownership, approval, or execution authority. | `PB` Hard Constraints 4–5 and PO Authority Notes; `WP` §§2 and 3.2 |
+| `A-NORM-004` | `SOURCED` | `PORTAL_REQUIREMENT` | Support five audiences: Product Owner, technical lead, QA lead, stakeholder, and non-technical operator, without changing the underlying process by role. | `PB` Approximate Scope and Success Looks Like 2; `WP` §§1 and 7.3–7.4; `PC` Intended Audiences |
+| `A-NORM-005` | `SOURCED` | `PORTAL_REQUIREMENT` | Support greenfield, single-repository brownfield, and multi-repository brownfield entry paths. | `PB` Phase Goal and Entry Readiness Requirements; `WP` §§1 and 7.3; `PC` Project Modes |
+| `A-NORM-006` | `SOURCED` | `PORTAL_REQUIREMENT` | Organize the product into exactly eight top-level areas: Start here; Why Factory; How Factory works; New project guide; Existing project guide; Roles and decisions; Templates and examples; Readiness. | `WP` §7.3 task 4 |
+| `A-NORM-007` | `SOURCED` | `PORTAL_REQUIREMENT` | A greenfield product vision with a human-determined material gap must return the visible result `Not ready for Factory` and route the user back to stakeholder alignment. | `PB` Greenfield readiness and Hard Constraint 11; `WP` §3.3 and §7.3 task 7 |
+| `A-NORM-008` | `SOURCED` | `PORTAL_REQUIREMENT` | Greenfield vision evidence must cover audience, problem/opportunity, outcome, first useful value, why now, constraints, non-goals, success measures, decision ownership, consulted stakeholders, assumptions, disagreements, and open questions. | `PB` Greenfield readiness; `WP` §3.3 |
+| `A-NORM-009` | `SOURCED` | `PORTAL_REQUIREMENT` | Before a brownfield raw brief, the selected local coding tool must inspect code, configuration, tests, CI/CD, build/deployment files, history, and documentation before writing. | `PB` Brownfield readiness and Hard Constraints 8–9, 12; `WP` §§3.4 and 3.6 |
+| `A-NORM-010` | `SOURCED` | `PORTAL_REQUIREMENT` | Brownfield readiness requires a reviewed, evidence-backed repo-local context spine: `AGENTS.md`, product context, project state, architecture, repository map when relevant, roadmap, verification, and changelog. | `PB` Brownfield readiness; `WP` §3.4 |
+| `A-NORM-011` | `SOURCED` | `PORTAL_REQUIREMENT` | Brownfield evidence must separate observed facts, inference, and unknowns; business rationale and ownership must not be inferred from code alone. | `PB` Brownfield readiness; `WP` §3.4; `PA` Architectural Constraints |
+| `A-NORM-012` | `SOURCED` | `PORTAL_REQUIREMENT` | Multi-repository readiness must identify repository scope, purpose, owner, test/deployment/operational boundaries, dependencies, coordinating product-truth repository, local commands, and Factory-run owner. | `PB` Multi-repository readiness; `WP` §3.5 |
+| `A-NORM-013` | `SOURCED` | `PORTAL_REQUIREMENT` | Halt multi-repository progress while any repository, ownership, dependency, boundary, coordination, or Factory-run ownership fact determined material by an authorized human/integration owner is unknown. | `PB` Hard Constraints 6 and 13; `WP` §§3.5 and 15 |
+| `A-NORM-014` | `SOURCED` | `PORTAL_REQUIREMENT` | Every normative Portal instruction must expose an identifiable source path and immutable source version or carry an explicit unresolved classification. | `PB` Hard Constraint 3 and Success Looks Like 6; `WP` §§3.2 and 7.3–7.4 |
+| `A-NORM-015` | `SOURCED` | `PORTAL_REQUIREMENT` | Source metadata must support stale/drift detection; weak or contradictory evidence must be escalated rather than silently normalized. | `WP` §§3.2 and 7.3 task 9 |
+| `A-NORM-016` | `SOURCED` | `PORTAL_REQUIREMENT` | The browser must never inspect, read, or upload a user's local project directory; local inspection belongs to an explicitly selected local coding tool. | `PB` Hard Constraints 7–8; `WP` §§3.2 and 3.6; `PA` Trust Boundary |
+| `A-NORM-017` | `SOURCED` | `PORTAL_REQUIREMENT` | Preserve `PLANNING_ONLY` until an explicit execution contract, required review gates, and human Go are recorded. | `PB` Hard Constraints 1 and 14; `WP` §2 |
+| `A-NORM-018` | `SOURCED` | `PORTAL_REQUIREMENT` | Existing-file conflicts stop the flow before overwrite and must be reported; no silent fallback is allowed. | `PB` Hard Constraint 10; `WP` §3.6; `PA` Architectural Constraints |
+| `A-NORM-019` | `SOURCED` | `PORTAL_REQUIREMENT` | Produce 12–20 issue-ready MVP stories with acceptance criteria, dependencies, explicit non-goals, and traceability, bounded to no more than four sprints. | `PB` Sprint Budget; `WP` §7.3 task 10 and §7.4 |
+| `A-NORM-020` | `SOURCED` | `STARTER_PROCESS` | A PO-authored raw brief may enter Factory only after its required upstream intent/brief review; the PO cannot authorize execution or orchestrate Factory stages. | `SK-PO` §§0.1–0.2 and §§1–2.4; `SK-ORCH` §0.5 |
+| `A-NORM-021` | `SOURCED` | `PORTAL_REQUIREMENT` | Integration begins only after all lane handoffs exist and each lane is evidence-backed `LANE_READY` or `LANE_BLOCKED`. | `WP` §§4.2 and 10 |
+| `A-NORM-022` | `SOURCED` | `PORTAL_REQUIREMENT` | Lane A must remain within product/content/IA planning and hand UX mechanics and tool-specific safety contracts to Lanes B and C. | `LAUNCH` Common Allowed and Forbidden Scope and PORTAL-A Launch Prompt; `WP` §§4.2, 7, and 10 |
 
-| Deliverable | Planned outline | Primary sources | Required proof before completion |
+## Canonical Starter Kit Compatibility Mappings
+
+These mappings show where a Portal requirement must remain compatible with canonical Factory process. They support the Portal design but do not convert the Portal-specific requirement into a Starter Kit claim.
+
+| Portal trace | Canonical Starter mapping | Relationship |
+|---|---|---|
+| `A-NORM-001` | `SK-ARCH` Layer Model; Source-Of-Truth Rule; Non-Goals | Portal must stay outside Factory Core and must not duplicate its canonical process. |
+| `A-NORM-003` | `SK-PO` §0.2 | Portal authority wording must not grant the PO execution or orchestration authority excluded by canonical process. |
+| `A-NORM-014` | `SK-A` §6; `SK-ARCH` Source-Of-Truth Rule | Portal traceability supports canonical-source deference when evidence is uncertain. |
+| `A-NORM-015` | `SK-A` §§3 and 6; `SK-ORCH` §0.2 | Portal drift behavior is compatible with the canonical requirement to stop/escalate rather than normalize contradictions. |
+| `A-NORM-017` | `SK-A` §4; `SK-ORCH` §§0.3 and 5–6 | Portal `PLANNING_ONLY` posture must not bypass Factory run preconditions, required reviews, or human Go. |
+| `A-NORM-019` | `SK-PO` §§2.1–2.2 | The Portal backlog is a Portal deliverable; only later brief preparation must conform to the canonical PO process. |
+
+## Human Decisions
+
+| Trace ID | Classification | Decision | Evidence |
 |---|---|---|---|
-| `SOURCE_TRACEABILITY_MATRIX.md` | Source registry; claim IDs; normative claim-to-source table; decision evidence; unresolved register; source/version metadata | All registry sources | Every normative instruction is sourced or explicitly unresolved |
-| `INFORMATION_ARCHITECTURE.md` | Eight top-level areas; navigation relationships; progressive disclosure; mode and role entry points | `PORTAL-PB`, `PORTAL-WP`, `SK-ARCH` | All eight areas are present without implying that Portal replaces Factory Core |
-| `ROLE_JOURNEYS.md` | Product Owner, technical lead, QA lead, stakeholder, and non-technical operator journeys; human-owned decisions; shared process checkpoints | `PORTAL-PB`, `PORTAL-WP`, `SK-PO`, `SK-ORCH` | Five audiences have distinct language without changing the underlying process |
-| `ENTRY_GATES.md` | Greenfield, single-repository brownfield, and multi-repository paths; blocked and recovery outcomes | `PORTAL-PB`, `PORTAL-WP`, `SK-ORCH` | Explicit `Not ready for Factory`, brownfield context-spine review, and unknown multi-repo boundary halt |
-| `CONTENT_MODEL.md` | Page/step/decision/gate/source metadata; version and drift fields; status vocabulary; ownership rules | `PORTAL-PB`, `PORTAL-WP`, `SK-ARCH` | Source path, immutable version, classification, review state, and stale-source handling are representable |
-| `MVP_BACKLOG.md` | 12–20 issue-ready stories with acceptance criteria, dependencies, trace IDs, non-goals, and sprint allocation | `PORTAL-PB`, `PORTAL-WP`, all preceding Lane A artifacts | Stories fit a realistic maximum four-sprint boundary and do not authorize production work |
-| `HANDOFF.md` | Required lane status, outputs, sources, decisions, assumptions, issues, verification, dependencies, and reviewer requests | `PORTAL-WP` §14 plus all Lane A artifacts | `LANE_READY` only when every Lane A quality gate is evidenced; otherwise `LANE_BLOCKED` |
+| `A-DEC-001` | `HUMAN_DECISION` | Phase Brief approved for PORTAL-A/B/C planning; lanes remain `PLANNING_ONLY`. | `PB` Review and Approval Status; `CTX` Phase Brief Status and Launch Decision Record |
+| `A-DEC-002` | `HUMAN_DECISION` | Eduardo's unavailable revised brief is waived as a planning-lane blocker, without being treated as reviewed. | `PB` Source-waiver record; `CTX` Missing or Deferred Sources |
+| `A-DEC-003` | `HUMAN_DECISION` | PORTAL-A/B/C planning launch is approved. | `CTX` Launch Decision Record; `LAUNCH` Status and Launch Gate |
+| `A-DEC-004` | `HUMAN_DECISION` | `9213bef7550bf2e3d9c6e94d157969ed791860d2` is the Lane A common base for this deep-draft cycle. | Durable repository record: `https://github.com/jburton121/Factory-Portal/issues/2`, Status (`Common base`); locally reproducible with `git rev-parse HEAD` |
 
-## Coverage Checkpoints
+## Inferences and Unresolved Items
 
-Deep drafting must demonstrate all checkpoints below:
+| Trace ID | Classification | Item | Effect |
+|---|---|---|---|
+| `A-INF-001` | `INFERENCE` | Use a common content entity model (`Area`, `Journey`, `Gate`, `Decision`, `SourceRef`, `Story`) to connect the seven artifacts. | Proposed for integration review; it does not select an implementation framework or storage design. |
+| `A-INF-002` | `INFERENCE` | Use the exact `GateResult` enum `NOT_READY_FOR_FACTORY`, `BLOCKED`, `REVIEW_REQUIRED`, `READY_FOR_BRIEF_REVIEW` and the separate `SourceStatus` enum `CURRENT`, `STALE_SOURCE`, `UNAVAILABLE`, `UNRESOLVED`. | PORTAL-B and PORTAL-C must validate visible behavior and machine-report semantics without merging the two enum domains. |
+| `A-INF-003` | `INFERENCE` | Use 3/5/8 relative sizing, assume 20 points of capacity per sprint, type dependencies, and use the proposed critical path/sprint exits for backlog feasibility review. | Planning-only capacity model requiring later authorized Factory/human re-planning if staffing, velocity, or scope differs. |
+| `A-NB-001` | `NON_BLOCKING` | Hosting, authentication, analytics, localization, and tenancy remain undecided and outside Lane A. | Excluded from stories and acceptance criteria. |
+| `A-BLOCK-001` | `BLOCKING` | Any claim said to originate in Eduardo's unavailable revision lacks reviewable evidence. | `BLOCKS_CLAIM`: do not include that claim unless another authoritative source supports it; the waiver applies only to lane progress. |
+| `A-BLOCK-002` | `BLOCKING` | `THEO_FEATURE_REVIEW.md` is absent. | `BLOCKS_PRODUCTION`: do not infer Theo approval; production and later Factory gates remain unchanged. |
+| `A-BLOCK-003` | `RESOLVED` | Independent Red Team correction recheck passed and coordinator completion review accepted the Lane A planning package. | Lane may be `LANE_READY` for cross-lane planning integration; this grants no merge, implementation, production, or Factory-execution authority. |
 
-- **Eight top-level areas:** Start here; Why Factory; How Factory works; New project guide; Existing project guide; Roles and decisions; Templates and examples; Readiness.
-- **Five audiences:** Product Owner; technical lead; QA lead; stakeholder; non-technical operator.
-- **Three project modes:** greenfield; single-repository brownfield; multi-repository brownfield.
-- **Greenfield gate:** materially incomplete stakeholder-aligned vision produces the visible result `Not ready for Factory` and a stakeholder-alignment recovery route.
-- **Brownfield gate:** the local coding tool inspects before writing and creates or adapts the evidence-backed context spine for human review before a raw brief.
-- **Multi-repository gate:** unknown material repository, owner, dependency, test, deployment, operational, coordination, or Factory-run ownership boundaries halt progress.
-- **Source/version metadata:** normative content exposes source repository, source path, immutable commit/version, claim classification, and review/drift status.
-- **MVP backlog:** 12–20 issue-ready stories include acceptance criteria, dependencies, non-goals, and trace IDs.
-- **Four-sprint boundary:** product/content foundation; responsive and accessible experience; safe scaffolding and prompt flow; validation, integration, and polish.
-- **Evidence separation:** sourced requirements, human decisions, `INFERENCE`, `NON_BLOCKING`, and `BLOCKING` items remain distinguishable in every artifact.
+## Coverage Audit
 
-## Initial Normative Claim Scaffold
-
-| Claim ID | Planned Portal instruction | Source/classification |
+| Required coverage | Trace evidence | Artifact evidence |
 |---|---|---|
-| `A-NORM-001` | Keep human authority visible at consequential checkpoints. | `PORTAL-PB` Hard Constraints; `SK-ORCH` §§0.3 and 5 |
-| `A-NORM-002` | Do not proceed from incomplete greenfield vision; show `Not ready for Factory`. | `PORTAL-PB` Greenfield readiness; `PORTAL-WP` §3.3 |
-| `A-NORM-003` | Require inspected, evidence-backed brownfield context before a raw brief. | `PORTAL-PB` Brownfield readiness; `PORTAL-WP` §3.4 |
-| `A-NORM-004` | Halt multi-repository adoption on material unknown boundaries. | `PORTAL-PB` Multi-repository readiness; `PORTAL-WP` §3.5 |
-| `A-NORM-005` | Do not present the Portal as Factory Core or silently fork Factory Core. | `SK-ARCH` Source-Of-Truth Rule; `PORTAL-PB` Hard Constraint 2 |
-| `A-NORM-006` | Show immutable provenance for normative Portal guidance. | `PORTAL-PB` Hard Constraint 3; `PORTAL-WP` §3.2 |
-| `A-NORM-007` | Preserve `PLANNING_ONLY` until explicit execution authorization and human Go. | `SK-ORCH` §§0.3 and 5; `PORTAL-PB` Hard Constraints 1 and 14 |
-| `A-NORM-008` | The browser must not read or upload a user's local project directory. | `PORTAL-PB` Hard Constraints 7–8; `PORTAL-WP` §3.2 |
-| `A-NORM-009` | Scope issue-ready MVP work to no more than four sprints. | `PORTAL-PB` Sprint Budget; `SK-PO` §2.1 |
-| `A-UNRESOLVED-001` | Any requirement claimed to originate in Eduardo's unavailable revision. | `BLOCKING` for that claim; revision waiver does not make its contents known |
-| `A-UNRESOLVED-002` | Any requirement claimed to have Theo's approval. | `BLOCKING`; Theo artifact is absent |
-
-## Cross-Lane Dependencies to Preserve
-
-- PORTAL-B needs Lane A's stable area names, journey decisions, gate outcomes, and content-state vocabulary.
-- PORTAL-C needs Lane A's gate inputs, provenance fields, project-mode definitions, and safe next-action wording.
-- Lane A will not define UX mechanics owned by PORTAL-B or tool-specific safety behavior owned by PORTAL-C; conflicts will be handed to integration.
-
-## Coordinator Decisions and Checks Requested
-
-Before deep drafting, please:
-
-1. Confirm this outline uses the correct final common base and decision evidence despite historical pre-merge SHAs in repository files.
-2. Approve the source-ID and claim-classification scheme for use across all seven artifacts.
-3. Confirm the eight area names and the four provisional sprint buckets remain the integration vocabulary.
-4. Confirm that the missing Eduardo revision and absent Theo review remain recorded limitations, not invented sources or approvals.
-5. Check that Lane B and Lane C can consume the proposed journey, gate, metadata, and state outputs without Lane A entering their owned scope.
-6. Authorize deep drafting only after this outline passes coordinator review.
+| Eight top-level areas | `A-NORM-006` | `INFORMATION_ARCHITECTURE.md` |
+| Five audiences | `A-NORM-004` | `ROLE_JOURNEYS.md` |
+| Three project modes | `A-NORM-005` | `ENTRY_GATES.md`; `ROLE_JOURNEYS.md` |
+| Greenfield `Not ready for Factory` | `A-NORM-007`–`A-NORM-008` | `ENTRY_GATES.md` |
+| Brownfield context-spine gate | `A-NORM-009`–`A-NORM-011` | `ENTRY_GATES.md` |
+| Multi-repository halt | `A-NORM-012`–`A-NORM-013` | `ENTRY_GATES.md` |
+| Immutable source/version metadata | `A-NORM-014`–`A-NORM-015` | `CONTENT_MODEL.md` |
+| 12–20 issue-ready stories | `A-NORM-019` | `MVP_BACKLOG.md` (16 stories) |
+| Maximum four sprints | `A-NORM-019` | `MVP_BACKLOG.md` |
+| Classification separation | Matrix rules and unresolved register | All seven artifacts |
