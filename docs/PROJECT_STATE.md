@@ -7,7 +7,7 @@
 - Phase: `PHASE_20260712_FACTORY_GUIDE_MVP`
 - Execution posture: `PLANNING_ONLY`
 - Repository default branch: `main`
-- Reviewed correction base: `a7b5fad2d327518c4e6eecebad2ab2c02cea8746`
+- Correction branch base: `a7b5fad2d327518c4e6eecebad2ab2c02cea8746` (merged by PR #5 without Mark's required review)
 - Current activity: draft correction PR #6 awaiting Mark's review
 - Lane launch: blocked
 - Production implementation: not authorized

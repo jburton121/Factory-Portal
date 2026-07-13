@@ -14,7 +14,7 @@ This record reflects the repository and workspace state verified on 2026-07-13 a
 |---|---|
 | Target repository | `https://github.com/jburton121/Factory-Portal.git` |
 | Default branch | `main` |
-| Current reviewed correction base | `a7b5fad2d327518c4e6eecebad2ab2c02cea8746` |
+| Current correction branch base | `a7b5fad2d327518c4e6eecebad2ab2c02cea8746` |
 | Base provenance | Merge commit for PR #5 |
 | Correction branch | `codex/factory-portal-review-corrections` |
 | Draft correction PR | `https://github.com/jburton121/Factory-Portal/pull/6` |
