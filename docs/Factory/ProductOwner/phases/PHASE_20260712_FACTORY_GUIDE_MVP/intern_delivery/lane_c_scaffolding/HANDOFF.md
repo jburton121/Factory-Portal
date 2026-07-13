@@ -2,9 +2,9 @@
 
 ## Status
 
-`LANE_BLOCKED`
+`LANE_READY`
 
-The earlier eight-file package passed independent correction recheck and coordinator completion review. Mark's correction batch is now applied, but its first new independent recheck found a sequence-order inconsistency and incomplete durable current-review evidence. `C-BLOCK-RECHECK` keeps Lane C blocked until those corrections pass a new independent recheck and coordinator completion check. The posture remains `PLANNING_ONLY`; no merge, implementation, production, or Factory-execution approval is inferred.
+The eight-file package and Mark's correction batch passed independent correction rechecks and coordinator completion reviews. The sequence-order and durable-evidence residuals are resolved. `LANE_READY` means ready for cross-lane planning only. The posture remains `PLANNING_ONLY`; no merge, implementation, production, or Factory-execution approval is inferred.
 
 ## Scope Completed
 
@@ -58,7 +58,7 @@ The earlier eight-file package passed independent correction recheck and coordin
 
 ## Blocking Issues
 
-- `C-BLOCK-RECHECK — BLOCKS_LANE`: Mark findings `MARK-C-004`, `MARK-C-005`, and `MARK-ALL-006` require a passing independent correction recheck and coordinator completion check after the sequence-order and durable-evidence residuals are corrected.
+No open `BLOCKS_LANE` issue remains. `C-BLOCK-RECHECK` is resolved by the passing independent Mark-correction recheck and coordinator completion review recorded below.
 
 ## Non-Blocking Issues
 
@@ -74,7 +74,7 @@ The earlier eight-file package passed independent correction recheck and coordin
 - Pinned Starter Kit context re-read in required order at `06646d789c82cff25cb0acd45372d85274d21750`: completed.
 - Initial independent Red Team: `CHANGES_REQUIRED`; all enumerated corrections were applied.
 - Earlier independent correction recheck: PASS — no remaining P1/P2 issue or regression in the pre-Mark package; schema, path, protocol, determinism, capability, privacy, 36-cell coverage, fixture, boundary, and format checks passed.
-- Earlier coordinator completion review: PASS for the pre-Mark package. The current Mark-correction batch remains `C-BLOCK-RECHECK` and does not yet claim a new pass.
+- Coordinator completion review: PASS for the pre-Mark package and for the current Mark-correction batch; `C-BLOCK-RECHECK` is resolved.
 - Stable-code validation: PASS — 43 definitions, 43 unique; `LOCAL_EVIDENCE_PROVENANCE_INVALID` covers browser-attested local evidence; zero duplicates.
 - Fixture validation: PASS — 68 unique fixture definitions; original correction fixtures `FX-C-071`–`FX-C-092` and Mark-correction fixtures `FX-C-093`–`FX-C-095` have expected result and forbidden-effect columns.
 - Matrix validation: PASS — exactly 36 unique tuples, zero missing/extra combinations, and zero undefined proof references.
@@ -103,6 +103,8 @@ The earlier eight-file package passed independent correction recheck and coordin
 | `C-REV-RT-20260713` | Independent Red Team and correction recheck | Codex agent session `/root/portal_b_outline` | 2026-07-13 | `C-RT-001`–`C-RT-007` (the seven rows in **Red Team Findings and Corrections**) | `26dfd53e69210d2972299f37611e93caebcbf4f4` | Re-ran URL/retrieval/redirect, safe-path/multi-repo, protocol-code, report-determinism, capability/fallback, privacy, 36-cell matrix, fixture, boundary, and format checks; `PASS` with no remaining P1/P2 issue or regression. | This file: **Verification** and **Red Team Findings and Corrections**; `VERIFICATION_STRATEGY.md`; PR #13 at the correction commit. |
 | `C-REV-COORD-20260713` | Coordinator completion review | Codex coordinator session `/root` | 2026-07-13 | `C-RT-001`–`C-RT-007`; Lane C completion gate | `26dfd53e69210d2972299f37611e93caebcbf4f4` | Confirmed the independent `PASS`, eight-file boundary, common safety contract, explicit unresolved implementation/source-publication decisions, and planning-only authority; `ACCEPTED_FOR_CROSS_LANE_PLANNING`. | This file: **Status**, **Blocking Issues**, **Verification**, and **Cross-Lane Dependencies**; `VERIFICATION_STRATEGY.md > Exit Criteria`. |
 | `C-REV-MARK-20260713-01` | Mark correction batch and independent recheck | Mark review message supplied by Jack to coordinator session `/root`; independent recheck by Codex agent session `/root/portal_b_outline` | 2026-07-13 | `MARK-C-004`, `MARK-C-005`, `MARK-ALL-006`; residuals `C-RC-001`, `C-RC-002` | `a62483b4b2212a399db72d4edf1c7495e0dd1886` | Rechecked Portal/local field ownership, sequence-0 ordering, source observations, confirmation authority, 43 reason codes, 68 fixtures, 36 matrix cells, status synchronization, review evidence, path boundary, and format. Result `CHANGES_REQUIRED`: sequence 0 could pass before source observations, approval wording was ambiguous, and the current Mark review chain was not yet durable. | This row durably records the supplied Mark review without claiming a GitHub review thread; this file at the next correction commit, `BOOTSTRAP_INSTRUCTION_CONTRACT.md > Ordered Bootstrap Protocol`, and `VERIFICATION_STRATEGY.md`. |
+| `C-REV-MARK-20260713-02` | Final independent Mark-correction recheck | Codex agent session `/root/portal_b_outline`, commissioned by coordinator session `/root` | 2026-07-13 | `MARK-C-004`, `MARK-C-005`, `MARK-ALL-006`; residuals `C-RC-001`, `C-RC-002` | `fcdb1e0f90a9876c0d0bd09937b9844334c51e8a` | Rechecked source observations before sequence-0 confirmation/PASS, full-evidence digest invalidation, local-only approval, Portal/local evidence separation, 43 reason codes, 68 fixtures, 36 matrix cells, status synchronization, exact path boundary, and format. Result `PASS` with no remaining finding or prior-safety regression. | Independent recheck returned to coordinator on 2026-07-13; `BOOTSTRAP_INSTRUCTION_CONTRACT.md` Ordered Bootstrap Protocol and Approval Semantics; `PROMPT_INPUT_AND_OUTPUT_SCHEMA.md`; `FAIL_CLOSED_SCENARIOS.md`; `FX-C-094`; this durable table. |
+| `C-REV-COORD-MARK-20260713` | Coordinator review of Mark correction batch | Codex coordinator session `/root` | 2026-07-13 | `MARK-C-004`, `MARK-C-005`, `MARK-ALL-006`, `C-RC-001`, `C-RC-002`; resolved blocker `C-BLOCK-RECHECK` | `fcdb1e0f90a9876c0d0bd09937b9844334c51e8a` | Reviewed the independent final `PASS`; confirmed all eight artifacts synchronize on `LANE_READY`, Portal inputs do not assert local evidence, the complete locally derived evidence digest precedes confirmation/PASS, browser authority remains prohibited, and changes stay inside the exact planning-only path set. Result `ACCEPTED_FOR_CROSS_LANE_PLANNING`. | This file: **Status**, **Blocking Issues**, **Verification**, and this durable evidence table; `VERIFICATION_STRATEGY.md`; schema/protocol evidence references in the independent row. |
 
 ## Cross-Lane Dependencies
 

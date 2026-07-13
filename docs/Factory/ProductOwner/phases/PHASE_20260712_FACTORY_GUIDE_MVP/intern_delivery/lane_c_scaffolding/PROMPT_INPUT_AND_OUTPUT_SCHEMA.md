@@ -2,7 +2,7 @@
 
 ## Status
 
-`COMPLETE_DRAFT — LANE_BLOCKED: C-BLOCK-RECHECK`; `PLANNING_ONLY`. This is a language-neutral planning schema, not executable validation code. Normative authority is the Phase Brief, work packet sections 3.6/9, and `BOOTSTRAP_INSTRUCTION_CONTRACT.md`.
+`COMPLETE_DRAFT — LANE_READY`; `PLANNING_ONLY`. This is a language-neutral planning schema, not executable validation code. Normative authority is the Phase Brief, work packet sections 3.6/9, and `BOOTSTRAP_INSTRUCTION_CONTRACT.md`.
 
 ## Portal-Provided Input Envelope
 

@@ -2,7 +2,7 @@
 
 ## Status and Common Response
 
-`COMPLETE_DRAFT — LANE_BLOCKED: C-BLOCK-RECHECK`; `PLANNING_ONLY`. Every trigger stops the affected operation and records stable reason codes, safe evidence, zero unapproved changed paths, preserved posture, and one recovery action. The overall result is `BLOCKED` unless the only trigger is URL delivery failure and the source-identical embedded fallback passes immutable identity/digest validation; that case records the URL failure and resumes from the visible fallback. The tool must not guess, silently substitute, install, overwrite, or claim readiness.
+`COMPLETE_DRAFT — LANE_READY`; `PLANNING_ONLY`. Every trigger stops the affected operation and records stable reason codes, safe evidence, zero unapproved changed paths, preserved posture, and one recovery action. The overall result is `BLOCKED` unless the only trigger is URL delivery failure and the source-identical embedded fallback passes immutable identity/digest validation; that case records the URL failure and resumes from the visible fallback. The tool must not guess, silently substitute, install, overwrite, or claim readiness.
 
 ## Stable Reason Codes
 

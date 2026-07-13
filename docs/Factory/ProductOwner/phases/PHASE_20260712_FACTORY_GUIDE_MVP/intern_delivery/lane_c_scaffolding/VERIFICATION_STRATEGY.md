@@ -2,7 +2,7 @@
 
 ## Status and Scope
 
-`COMPLETE_DRAFT — LANE_BLOCKED: C-BLOCK-RECHECK`; `PLANNING_ONLY`. The earlier Lane C package completed an independent Red Team review, correction recheck, and coordinator completion review. Mark's correction batch is undergoing a new independent recheck; no pass is claimed for that batch yet. This strategy still does not claim that application tests, Factory validators, live tool conformance, or executable fixtures were run.
+`COMPLETE_DRAFT — LANE_READY`; `PLANNING_ONLY`. The Lane C package and Mark's correction batch completed independent Red Team/correction rechecks and coordinator completion reviews. This strategy does not claim that application tests, Factory validators, live tool conformance, or executable fixtures were run.
 
 ## Verification Tiers
 
@@ -86,8 +86,8 @@ The correction review additionally requires exact, reproducible static checks:
 - **Path check:** all unsafe serialization classes and every locally derived per-target multi-repo absolute/locally-confirmed/resolved/unique/non-overlap/containment/symlink rule are present with codes and fixtures; `FX-C-093`–`095` prove browser separation and no validation deadlock.
 - **Git diff check:** only the eight Lane C Markdown files change and `git diff --check` reports no whitespace error.
 
-`knowledge_lint`, `stage-lint`, and `pack-lint` are not applicable because no Factory run/stage/pack exists. The earlier package's independent correction recheck and coordinator completion review passed; the current Mark-correction batch remains `C-BLOCK-RECHECK` until its new recheck passes.
+`knowledge_lint`, `stage-lint`, and `pack-lint` are not applicable because no Factory run/stage/pack exists. The package and current Mark-correction batch passed their independent correction rechecks and coordinator completion reviews.
 
 ## Exit Criteria
 
-Lane C previously met the exit criteria. It temporarily returns to `LANE_BLOCKED` under `C-BLOCK-RECHECK` while Mark's source/target-evidence corrections undergo a new independent recheck and coordinator completion check. Cross-lane terminology remains explicitly assigned to planning integration.
+Lane C meets the planning exit criteria and is `LANE_READY` for cross-lane planning. Mark's source/target-evidence corrections passed a new independent recheck and coordinator completion check. Cross-lane terminology remains explicitly assigned to planning integration.

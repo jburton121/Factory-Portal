@@ -2,7 +2,7 @@
 
 ## Status and Fixture Policy
 
-`COMPLETE_DRAFT — LANE_BLOCKED: C-BLOCK-RECHECK`; `PLANNING_ONLY`. These are fixture specifications only—no executable fixtures, installers, local repositories, or secrets are included. Each future fixture must identify Portal envelope, locally derived safe synthetic evidence, expected reports/reason codes, forbidden effects, and semantic snapshot.
+`COMPLETE_DRAFT — LANE_READY`; `PLANNING_ONLY`. These are fixture specifications only—no executable fixtures, installers, local repositories, or secrets are included. Each future fixture must identify Portal envelope, locally derived safe synthetic evidence, expected reports/reason codes, forbidden effects, and semantic snapshot.
 
 ## Positive and Cross-Product Fixtures
 

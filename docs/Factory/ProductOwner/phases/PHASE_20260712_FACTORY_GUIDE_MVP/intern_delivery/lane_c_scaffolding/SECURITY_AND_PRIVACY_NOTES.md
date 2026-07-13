@@ -2,7 +2,7 @@
 
 ## Status and Security Objective
 
-`COMPLETE_DRAFT — LANE_BLOCKED: C-BLOCK-RECHECK`; `PLANNING_ONLY`. Protect user authority, local project confidentiality, existing files, source integrity, and truthful readiness while the Portal prepares instructions for a local coding tool.
+`COMPLETE_DRAFT — LANE_READY`; `PLANNING_ONLY`. Protect user authority, local project confidentiality, existing files, source integrity, and truthful readiness while the Portal prepares instructions for a local coding tool.
 
 ## Data and Trust Zones
 

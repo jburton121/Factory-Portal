@@ -2,7 +2,7 @@
 
 ## Status and Authority
 
-- Status: `COMPLETE_DRAFT — LANE_BLOCKED: C-BLOCK-RECHECK`
+- Status: `COMPLETE_DRAFT — LANE_READY`
 - Execution posture: `PLANNING_ONLY`
 - Reviewed drafting base: `9213bef7550bf2e3d9c6e94d157969ed791860d2`
 - Process source: `EduardoRemedios/factory-starter-kit@06646d789c82cff25cb0acd45372d85274d21750`
@@ -122,4 +122,4 @@ Only the latest sequence-0 `PASS`, bound to the current full capability/target/s
 
 ## Acceptance Conditions
 
-This contract remains `LANE_BLOCKED` under `C-BLOCK-RECHECK` until the Mark-correction package passes a new independent recheck and coordinator completion check. This status grants no implementation, merge, production, or Factory-execution authority.
+This contract is `LANE_READY` for cross-lane planning after the Mark-correction package passed its independent recheck and coordinator completion check. This status grants no implementation, merge, production, or Factory-execution authority.
