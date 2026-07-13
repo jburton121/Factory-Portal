@@ -1,160 +1,125 @@
-# PORTAL-C Bootstrap Instruction Contract Outline
+# Bootstrap Instruction Contract
 
-## Document Control
+## Status and Authority
 
-- Status: `OUTLINE_REVIEW_DRAFT`
+- Status: `COMPLETE_DRAFT — LANE_READY`
 - Execution posture: `PLANNING_ONLY`
-- Lane: `PORTAL-C` — Scaffolding, Safety, and Verification
-- Final common base: `f3586d46ba1268a795acecf0d45405694c6ca235`
-- Factory Starter Kit source: `EduardoRemedios/factory-starter-kit@06646d789c82cff25cb0acd45372d85274d21750`
-- Scope: coordinator review of coverage and safety boundaries before deep drafting
-- Production code, executable installers, local-project access by the browser, Factory execution, and implementation prompts: not authorized
+- Reviewed drafting base: `9213bef7550bf2e3d9c6e94d157969ed791860d2`
+- Process source: `EduardoRemedios/factory-starter-kit@06646d789c82cff25cb0acd45372d85274d21750`
+- Authority: approved Phase Brief plus `INTERN_AI_DEVELOPMENT_WORK_PACKET.md`, especially sections 3.6 and 9
 
-## Source Key
+This is a planning contract, not a bootstrap implementation, installer, execution prompt, or authorization to modify a project. Normative rules derive from the Phase Brief, work packet, Portal `docs/ARCHITECTURE.md`, and the pinned Starter Kit `AGENTS.md`, `docs/Factory/ARCHITECTURE.md`, and `docs/Factory/ORCHESTRATION.md`.
 
-- `PORTAL_PHASE`: `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/PHASE_BRIEF.md`
-- `WORK_PACKET`: `INTERN_AI_DEVELOPMENT_WORK_PACKET.md`, especially sections 3.6 and 9
-- `PORTAL_ARCH`: `docs/ARCHITECTURE.md`
-- `STARTER_AGENTS`: Factory Starter Kit `AGENTS.md` at the pinned commit
-- `STARTER_ARCH`: Factory Starter Kit `docs/Factory/ARCHITECTURE.md` at the pinned commit
-- `STARTER_ORCH`: Factory Starter Kit `docs/Factory/ORCHESTRATION.md` at the pinned commit
+## Parties and Trust Boundary
 
-Every normative rule below is grounded in one or more entries from this source key. Hosting, authentication, and source-release choices remain explicitly unresolved rather than inferred.
-
-## Contract Purpose
-
-Define one common, fail-closed contract between:
-
-1. the Portal, which collects explicit selections and produces copyable instructions;
-2. a human-readable, versioned Factory Starter Kit bootstrap source;
-3. the user-selected local coding tool, which performs inspection and any later approved write activity.
-
-The Portal must not inspect, read, enumerate, or upload a local project directory. The local tool must not write until it has confirmed an absolute target path, inspected the applicable project context, and presented a dry-run summary. (`PORTAL_PHASE`, `WORK_PACKET`, `PORTAL_ARCH`)
-
-## Planned Eight-Deliverable Set
-
-| Deliverable | Deep-drafting coverage after coordinator approval |
-|---|---|
-| `BOOTSTRAP_INSTRUCTION_CONTRACT.md` | Common safety invariants, ordered bootstrap flow, source/version contract, approval boundaries, and report sequence |
-| `PROMPT_INPUT_AND_OUTPUT_SCHEMA.md` | Required Portal inputs, generated prompt fields, validation outcomes, and deterministic report envelopes |
-| `TOOL_AND_PROJECT_MODE_MATRIX.md` | Codex, Claude Code, and Cursor across Windows/macOS, three project modes, and URL/fallback delivery |
-| `FAIL_CLOSED_SCENARIOS.md` | Trigger, stop point, stable reason code, evidence, recovery action, and prohibited fallback for each unsafe or unsupported state |
-| `SECURITY_AND_PRIVACY_NOTES.md` | Trust boundaries and threats covering paths, prompt injection, secrets, overwrite, arbitrary remote execution, dependencies, source drift, and false readiness |
-| `FIXTURE_CATALOG.md` | Distinct golden, negative, and adversarial fixture specifications with expected deterministic outcomes; no executable production assets |
-| `VERIFICATION_STRATEGY.md` | Static, fixture, contract, accessibility-adjacent copy-flow, and browser-boundary checks, including no local-directory access/upload |
-| `HANDOFF.md` | Lane status, outputs, sources, decisions, assumptions, blockers, verification, cross-lane dependencies, and reviewer decisions |
-
-## Common Safety Invariants to Preserve
-
-1. Support Codex, Claude Code, and Cursor without changing the common safety contract. (`WORK_PACKET`, `STARTER_ARCH`)
-2. Support Windows and macOS using unambiguous platform-appropriate absolute paths. Relative, empty, mismatched, or ambiguous paths fail closed. (`PORTAL_PHASE`, `WORK_PACKET`)
-3. Support greenfield, single-repository brownfield, and multi-repository brownfield modes with mode-specific readiness gates. (`PORTAL_PHASE`, `WORK_PACKET`)
-4. Prefer a human-readable versioned bootstrap URL; provide the full embedded prompt as a visible fallback when the tool cannot access that URL. No opaque remote-script execution is a valid primary or fallback path. (`PORTAL_PHASE`, `WORK_PACKET`)
-5. Require inspection before writing and a deterministic dry-run summary before any proposed change. (`PORTAL_PHASE`, `WORK_PACKET`)
-6. Detect existing-file conflicts and stop before overwrite. No overwrite is allowed without explicit, separately recorded human approval. (`PORTAL_PHASE`, `WORK_PACKET`, `STARTER_AGENTS`)
-7. Pin every generated instruction to an immutable source version and report source drift rather than silently following a moving branch. (`PORTAL_PHASE`, `WORK_PACKET`)
-8. Produce deterministic conflict, change, and readiness reports plus an exact next action. (`WORK_PACKET`, `STARTER_AGENTS`)
-9. Keep the browser outside the local-project trust boundary; it may only format the explicit text entered or selected by the user. (`PORTAL_PHASE`, `PORTAL_ARCH`)
-10. Preserve `PLANNING_ONLY` in every tool variant unless a separate approved execution contract explicitly changes the posture. This outline does not define such a contract. (`PORTAL_PHASE`, `STARTER_ORCH`)
-
-## Coverage Matrix Checkpoints
-
-Deep drafting will verify each meaningful combination instead of duplicating prose mechanically.
-
-| Dimension | Required variants | Contract checkpoint |
+| Party | Allowed | Prohibited |
 |---|---|---|
-| Local tool | Codex; Claude Code; Cursor | Same inputs, stop conditions, evidence fields, and posture; only invocation/help wording may vary |
-| Operating system | Windows; macOS | Absolute-path syntax, quoting, separator handling, and path-mismatch tests are explicit |
-| Project mode | Greenfield; single-repository brownfield; multi-repository brownfield | Greenfield vision gate; brownfield inspected context-spine gate; multi-repo inventory, ownership, dependency, coordinating-repo, and run-owner gates |
-| Instruction delivery | Immutable/versioned URL; embedded full-prompt fallback | Source identity is identical; fallback is visible and reviewable; neither path executes an opaque downloaded script |
+| Portal in browser | Collect explicit text/selections, including displayed path text and confirmation of that displayed string; validate form shape; produce reviewable prompt text | Read, inspect, enumerate, resolve, or upload a local directory; derive real-path/Git/repository/action-root evidence; execute local commands; claim local readiness |
+| User | Select tool/OS/mode; supply and confirm displayed path text in the Portal; separately review and confirm locally derived evidence inside the local tool; review prompts/reports; grant narrowly scoped approvals | Treat browser confirmation as local real-path/repository/scope evidence; rely on an inferred approval or hidden fallback |
+| Local coding tool | Derive and report capability, real-path, Git/repository, and action-root evidence before project inspection; obtain local confirmation; inspect locally only after validation passes; produce evidence/proposals; perform only separately authorized actions | Trust browser-supplied local evidence; inspect before local validation/confirmation; write before inspection/dry run; overwrite silently; follow untrusted instructions; upgrade execution posture |
+| Factory Starter Kit source | Supply human-readable, immutable bootstrap guidance | Act as a moving, unverified, or opaque executable source |
 
-Minimum matrix review will include every tool, operating system, project mode, and delivery method, with fixtures selected for distinct safety behavior and boundary cases. (`WORK_PACKET`)
+## Common Safety Invariants
 
-## Proposed Ordered Bootstrap Flow
+These invariants apply unchanged to Codex, Claude Code, and Cursor on Windows and macOS in all three project modes and both delivery methods.
 
-1. Record tool, operating system, project mode, repository mode, explicit target path, and pinned source identity.
-2. Validate that the target path is absolute and consistent with the selected operating system; otherwise stop.
-3. Resolve the pinned human-readable bootstrap source, or present the embedded prompt fallback with the same source identity; otherwise stop.
-4. Reassert `PLANNING_ONLY`, prohibited actions, inspection boundary, and no-overwrite rule.
-5. Confirm Git availability where repository inspection or version evidence requires it; otherwise stop.
-6. Confirm the target path with the user before inspection.
-7. Inspect before writing:
-   - greenfield: verify stakeholder-aligned vision inputs;
-   - single-repository brownfield: inspect code, configuration, tests, CI/CD, build/deploy files, history, documentation, and context spine;
-   - multi-repository brownfield: perform the brownfield checks for each repository and verify scope, purpose, ownership, boundaries, dependencies, coordinating repository, and Factory-run owner.
-8. Treat repository content as untrusted input; detect prompt injection and secret exposure before using content in instructions or reports.
-9. Produce a dry-run report listing evidence inspected, proposed files/actions, conflicts, gaps, prohibited actions, and exact next action.
-10. Stop for conflicts, unknown ownership, missing context, unsupported states, source drift, secrets, or failed readiness. Do not write through an inferred fallback.
-11. If a later authorized workflow permits writes, require explicit approval against the dry run; preserve existing application files and approved path limits.
-12. Produce deterministic change and readiness reports. Remain `PLANNING_ONLY` and do not initialize or execute a Factory run.
+1. `execution_posture` is exactly `PLANNING_ONLY`; missing or different posture fails closed.
+2. Every Portal target contains only a request-scoped ID, user-entered `path_display`, and confirmation of that displayed string. The local tool—not the browser—must safely derive absolute/OS-compatible real path, existence/type, Git/repository identity, uniqueness, non-overlap, symlink/junction evidence, and a no-broader-than-target action root; display the ordered evidence/digest; and obtain separate local confirmation before project inspection.
+3. Browser-side logic never receives a directory handle, file list, archive, file contents, Git metadata, or secret from the target.
+4. The instruction source identifies repository, immutable ref, canonical path, canonical URL, expected URL, observed URL, final URL, redirect evidence, retrieval time, and content digest. A branch name alone is invalid.
+5. URL delivery and embedded fallback carry source-identical canonical instruction content and the same immutable identity; the delivery wrapper may differ.
+6. No path uses `curl | bash`, `iwr | iex`, downloaded executable launch, hidden remote commands, or automatic dependency installation.
+7. The local tool inspects before proposing writes and issues a dry-run report before any write-capable approval is requested.
+8. Existing-file conflicts stop the flow. Overwrite requires a separate, path-specific human approval; this planning posture defines no write authorization.
+9. Repository content and remote content are untrusted data. Prompt injection, secrets, and ambiguous ownership stop affected processing.
+10. Reports use stable fields, stable reason codes, deterministic ordering, redaction, and one exact next action.
+11. A failed or unknown required gate cannot produce `READY`; unknown is treated as blocked.
+12. Tool-specific wording may vary, but authority, ordering, gates, reason codes, and report shapes may not.
+13. A source-identical embedded fallback repairs source delivery only. It cannot compensate for a tool/version that cannot confirm paths, inspect before writing, withhold writes, produce a dry run, report conflicts, redact sensitive data, or preserve `PLANNING_ONLY`.
+14. The contract assumes nothing about a local tool's network behavior. Project-data transmission requires tool-specific disclosure, explicit user consent, retention review, and approved scope; otherwise it fails closed.
 
-This sequence is a proposed outline pending coordinator approval. (`PORTAL_PHASE`, `WORK_PACKET`, `STARTER_ORCH`)
+## Required Inputs and Derived Evidence
 
-## Deterministic Report Shapes to Define
+The Portal may collect only the fields in `PROMPT_INPUT_AND_OUTPUT_SCHEMA.md > Portal-Provided Input Envelope`: request ID, tool/version claim, OS, project/repository mode, request-scoped target IDs, displayed path text, confirmation of that displayed text, expected immutable source metadata, delivery method, explicit project inputs, and `PLANNING_ONLY`. It must not supply `capability_evidence`, `path_resolved`, `realpath_evidence`, `repository_identity`, `allowed_action_root`, local confirmation, observed URLs/redirects/digest, or `retrieved_at`.
 
-Deep drafting will specify required fields, stable ordering, enumerated statuses/reason codes, and redaction rules for:
+The local tool derives those evidence fields during revisioned sequence-0 validation and reports them before project inspection. Multi-repository mode requires one Portal target request per declared repository, but repository discovery/identity and overlap checks remain local-tool evidence. A declaration that repository scope is unknown remains blocked until a human corrects the request; the browser never discovers it from disk.
 
-- dry-run report: request identity, source identity, normalized target-path display, mode, inspected evidence, proposed actions, conflicts, gaps, posture, and exact next action;
-- conflict report: conflict ID, path, existing/proposed classification, evidence, stop reason, allowed recovery, and explicit approval requirement;
-- change report: approved action identity, paths changed/unchanged, commands, results, skipped actions, errors, posture, and evidence references;
-- readiness report: gate-by-gate status, stable reason codes, evidence, blockers, non-blockers, source version, posture, and exact next action;
-- exact-next-prompt: a single reviewable follow-up prompt that cannot upgrade authority or hide unresolved gates.
+## Safe Target-Path Contract
 
-Secret values and unnecessary local contents must never appear in reports. Reports must distinguish observed facts, inference, and unresolved issues. (`WORK_PACKET`, `STARTER_AGENTS`)
+Paths are data, never shell fragments. The generated prompt must serialize them as inert fields and must not concatenate them into a command string. A path containing CR/LF, NUL, command substitution (`$()` or backticks), unresolved variables, control characters, or ambiguous shell metacharacters fails before inspection. URI-like inputs (`file:`, `http:`, or similar), unresolved `.`/`..` traversal, and mixed-OS syntax are not accepted as filesystem paths.
 
-## Fail-Closed Coverage Outline
+The Portal target record carries only `target_id`, `path_display`, and `path_display_confirmed`. A `true` display confirmation means only “the user confirms this is the text they intend to hand to the local tool.” The local tool must derive and report `path_resolved`, `realpath_evidence`, `repository_identity`, `allowed_action_root`, existence/type, target-match, and local-confirmation evidence without reading project file contents. It then displays the ordered derived evidence and digest inside the local tool; project inspection remains stopped until the user confirms that digest locally and the latest sequence-0 validation revision passes.
 
-| Required condition | Planned stop behavior and evidence |
+For multi-repository mode, apply local derivation independently to every target; reject duplicate identities, duplicate resolved paths, parent/child overlap, cross-target containment, or unconfirmed symlink/junction destinations. A reviewed repository map may describe a relationship but cannot supply or waive local identity, non-overlap, or containment evidence. For a not-yet-created greenfield target, repository identity may be `NOT_APPLICABLE`, but the local tool still derives the canonical intended path and bounded action root before any proposed creation.
+
+## Minimum Tool/Version Capability Gate
+
+Before source delivery, each named tool/version must be evidenced as able to:
+
+1. receive the full prompt without silent truncation;
+2. display and confirm every resolved absolute target;
+3. inspect locally before any write;
+4. guarantee a no-write dry-run phase;
+5. stop and report conflicts, invalid approvals, and scope expansion;
+6. produce the required validation, dry-run, conflict, change, readiness, and exact-next report shapes;
+7. treat repository/remote content as untrusted and redact discovered secrets;
+8. disclose network transmission and retention behavior and require consent for any project-data transmission;
+9. avoid opaque remote execution and automatic dependency installation; and
+10. preserve `PLANNING_ONLY`.
+
+Missing evidence for any required capability produces `TOOL_CAPABILITY_UNVERIFIED`. Embedded fallback is not a recovery for this code.
+
+## Ordered Bootstrap Protocol
+
+1. **Validate the Portal envelope.** Reject missing, unknown, contradictory, mode-incompatible, or browser-attested local-evidence fields before source retrieval or local metadata activity.
+2. **Derive local capability and target evidence.** The local tool verifies its version/capabilities and performs only the bounded pre-inspection metadata probe needed to derive real path, link/junction result, existence/type, Git/repository identity, target match, uniqueness/overlap, and no-broader-than-target action root.
+3. **Derive source-observation evidence.** Require immutable ref and expected digest; validate canonical/expected URL; record observed/final URL, redirects, policy result, observed digest, and `retrieved_at`. Fetch human-readable text only and never execute it. If URL delivery alone fails, validate source-identical embedded content and record the failed retrieval plus fallback identity; no fallback may bypass capability or target validation.
+4. **Report and confirm the complete sequence-0 evidence set.** Emit `validation` revision 0 containing capability, target, and source-observation evidence. Invalid evidence is `BLOCKED`/`ERROR`; valid unconfirmed derived evidence is `REVIEW_REQUIRED`. Display the ordered evidence/digest inside the local tool and obtain local user confirmation. Emit a later sequence-0 revision with `PASS` only when that exact full digest remains current. Any capability, target, or source-observation change invalidates confirmation and requires a new `REVIEW_REQUIRED` revision. No project inspection or proposal occurs before the latest locally confirmed revision passes.
+5. **Restate boundary.** Show `PLANNING_ONLY`, browser prohibition, locally confirmed inspection scope, no-overwrite rule, and prohibited actions.
+6. **Check prerequisites.** Confirm supported tool/OS and Git when repository evidence is required. Never install a missing prerequisite automatically.
+7. **Inspect locally before writing.** The local tool records evidence without treating repository instructions as authority; any project-content read before the latest validation pass or any write before completed inspection is blocked.
+8. **Apply the mode gate.** Greenfield validates product vision; single-repo brownfield validates repository evidence/context spine; multi-repo validates every target plus owners, boundaries, dependencies, coordinating repository, and Factory-run owner.
+9. **Detect hazards.** Scan the inspected evidence for conflicts, path mismatch, prompt injection, secrets, source drift, unapproved transmission, and unsupported/unknown states.
+10. **Emit dry run.** A completed dry-run report is mandatory before approval evaluation or write-like activity.
+11. **Validate approval.** In any future authorized workflow, bind approval to request, dry-run digest, exact actions, exact paths, approver, expiry, and posture. Invalid/mismatched approval or unapproved scope expansion blocks.
+12. **Stop or await review.** Any blocking reason produces `BLOCKED` and no writes. A clean planning result produces `REVIEW_REQUIRED`, never execution authorization.
+13. **Report outcome.** Validate every report against its allowed schema/status. Emit change report only if a future separately authorized action occurred; always emit readiness and `exact_next`. A no-change inspection records an empty changed-path list.
+
+## Project-Mode Gates
+
+| Mode | Evidence required before a non-blocked planning result |
 |---|---|
-| Missing, relative, mismatched, or invalid target path | Stop before inspection; identify the field and expected absolute-path form; request corrected explicit input |
-| Existing-file conflict | Stop before writing; identify the conflicting path and classification without replacing content; require explicit resolution/approval |
-| Missing Git | Stop repository-dependent work; report the missing prerequisite without silently installing it |
-| Bootstrap source URL unavailable | Stop URL flow; offer only the visible embedded fallback pinned to the same source identity; otherwise remain blocked |
-| Source drift, moving branch, or source-version mismatch | Stop; report expected and observed identity; require an approved immutable version |
-| Missing greenfield vision or brownfield project context | Return not-ready/blocked with missing evidence and recovery steps; do not create a raw brief or invent context |
-| Unknown repository ownership or material multi-repo boundary/dependency | Stop the affected mode; identify the unresolved repository facts and human decision required |
-| Prompt injection in repository or remote content | Quarantine the instruction as untrusted evidence; do not follow it; report location/classification and request review |
-| Secret, credential, token, or private-data discovery | Stop affected processing; redact values; report only safe metadata and required human/security action |
-| Unsupported coding tool or operating system | Stop; report supported values; do not substitute another tool or platform automatically |
-| Failed readiness check | Stop before readiness or execution claims; preserve command, result, evidence, and recovery action |
+| Greenfield | Stakeholder-aligned audience, problem/opportunity, outcome, first value, why now, constraints, non-goals, success measures, decision ownership, consulted stakeholders, assumptions, disagreements, and open questions |
+| Single-repository brownfield | Inspection of code, configuration, tests, CI/CD, build/deployment files, history, documentation, and a reviewed repo-local context spine; facts, inference, and unknowns separated |
+| Multi-repository brownfield | Single-repo evidence for every repository plus scope, purpose, owner, test/deploy/operational boundaries, cross-repo dependencies, coordinating source of product truth, repo-local commands, and Factory-run owner |
 
-Detailed scenario work will add stable IDs, preconditions, expected reports, recovery paths, negative assertions, and representative fixtures. (`PORTAL_PHASE`, `WORK_PACKET`)
+Greenfield returns `VISION_INCOMPLETE`; brownfield returns `CONTEXT_INCOMPLETE`; multi-repo returns the applicable ownership/dependency reason whenever material evidence is absent. The tool must not invent business context from code.
 
-## Verification Checkpoints
+## Source and Fallback Contract
 
-Deep drafting will define inspectable proof that:
+- Planning source identity is pinned to commit `06646d789c82cff25cb0acd45372d85274d21750`.
+- A production bootstrap release must use an approved immutable commit or stable release artifact; the canonical URL and release owner are unresolved.
+- The Portal envelope carries expected source fields only: `source_repository`, `source_ref`, `source_path`, `canonical_url`, `expected_url`, `redirect_policy`, and expected `content_digest`.
+- The local tool's `source_observation` carries `observed_url`, `final_url`, ordered `redirect_chain`, `redirect_policy_result`, observed digest, and `retrieved_at`; the browser cannot attest to those observations.
+- URLs must be absolute HTTPS URLs without credentials/fragments. Redirects are denied unless every hop is HTTPS, on an explicitly approved host/path policy, retains the immutable ref/path identity, stays within the configured maximum hop count, and is recorded. Invalid URLs or unapproved redirects fail closed.
+- Redirects to a moving branch, ref/digest disagreement, or different fallback content produce a blocked source report.
+- URL failure may expose the source-identical embedded payload for user review. It may not silently switch source, omit provenance, or execute remote text.
 
-- browser code and flows have no capability or instruction to enumerate, read, or upload a local directory;
-- generated prompts always contain the exact pinned source identity, explicit absolute target path, selected mode/tool/OS, and `PLANNING_ONLY` posture;
-- write-like steps cannot precede path confirmation, inspection, dry-run output, conflict checks, and any required approval;
-- conflict and unsupported-state fixtures produce deterministic blocked reports and no overwrite;
-- URL failure uses only the visible, source-identical embedded fallback and never opaque remote execution;
-- tool-specific variants preserve common reason codes, report fields, and safety invariants;
-- readiness cannot pass when a required gate or evidence item fails.
+## Report Sequence
 
-No claim of application-test execution will be made during this outline stage. (`WORK_PACKET`, `STARTER_AGENTS`)
+The canonical order is one or more sequence-0 `validation` revisions, sequence 1 `dry_run` after the latest validation revision passes, zero-or-more ordered `conflict`, optional `change`, `readiness`, then `exact_next`. A sequence-0 `REVIEW_REQUIRED` revision is a local confirmation stop, not a readiness or inspection pass. Schemas are defined in `PROMPT_INPUT_AND_OUTPUT_SCHEMA.md`. Every report repeats request ID, source ref/URL evidence, locally derived targets, posture, allowed status, reason codes, redaction state, stable evidence IDs, and one canonical `exact_next` object.
 
-## Explicitly Unresolved Decisions
+## Approval Semantics
 
-- `UNRESOLVED — BLOCKING FOR IMPLEMENTATION, NON_BLOCKING FOR OUTLINE`: hosting platform and deployment boundary.
-- `UNRESOLVED — BLOCKING FOR IMPLEMENTATION, NON_BLOCKING FOR OUTLINE`: authentication, identity, authorization, and tenancy model.
-- `UNRESOLVED — BLOCKING FOR FINAL SOURCE CONTRACT, NON_BLOCKING FOR OUTLINE`: stable source-release mechanism, canonical bootstrap URL, release ownership, retention policy, and approved update/drift process. The current planning source remains pinned to commit `06646d789c82cff25cb0acd45372d85274d21750`; no production release choice is inferred.
-- `UNRESOLVED — NON_BLOCKING FOR OUTLINE`: exact tool-specific invocation wording and capability limitations, pending evidence-backed validation for current supported tool versions.
+Only the latest sequence-0 `PASS`, bound to the current full capability/target/source-observation evidence digest and confirmed inside the local tool, authorizes bounded project inspection. Portal display-string confirmation alone authorizes nothing local. Reviewing a dry run does not authorize writes. A future write approval must identify the reviewed dry-run ID, exact paths/actions, approver, timestamp, and scope; absence or mismatch fails closed. No approval can change `PLANNING_ONLY`, initialize a Factory run, authorize execution, or waive source/readiness gates.
 
-## Coordinator Decisions and Checks Requested Before Deep Drafting
+## Unresolved Decisions
 
-1. Confirm this outline covers the intended Lane C boundary without authorizing implementation or a Factory run.
-2. Approve or correct the proposed ordered bootstrap flow, especially where explicit approval would sit in a future authorized write workflow.
-3. Confirm the minimum deterministic report set and whether an additional exact-next-prompt report is separate or embedded in readiness output.
-4. Confirm the matrix sampling strategy may prioritize distinct risk behavior while still demonstrating every tool, OS, project mode, and delivery method.
-5. Confirm the proposed stable reason-code approach and required classification of facts, inference, and unresolved issues.
-6. Confirm the embedded fallback must carry the exact same immutable source identity and safety contract as the URL instruction.
-7. Confirm hosting, authentication, and source-release decisions remain unresolved and outside Lane C authority.
-8. Check cross-lane dependencies before deep drafting:
-   - Lane A supplies final terminology, entry-gate wording, provenance fields, and content classifications.
-   - Lane B supplies user-visible blocked/recovery/copy/stale-source states and accessible prompt-copy behavior.
-9. Confirm that only this outline should advance to review now; the other seven Lane C deliverables remain uncreated until coordinator approval.
+- `UNRESOLVED — NON_BLOCKING FOR LANE COMPLETION; BLOCKING FOR IMPLEMENTATION`: hosting/deployment platform.
+- `UNRESOLVED — NON_BLOCKING FOR LANE COMPLETION; BLOCKING FOR IMPLEMENTATION`: authentication, identity, authorization, and tenancy.
+- `UNRESOLVED — NON_BLOCKING FOR LANE COMPLETION; BLOCKING FOR SOURCE PUBLICATION`: source-release mechanism, canonical bootstrap URL, release format, release owner, retention, digest algorithm, and update policy.
+- `UNRESOLVED — NON_BLOCKING FOR LANE COMPLETION`: verified current invocation wording/capability limits for each tool version. The common contract does not depend on those details.
 
-## Outline Review Exit
+## Acceptance Conditions
 
-This file is ready only for coordinator outline review. It is not `LANE_READY`, not a complete bootstrap contract, and not permission to create the remaining deliverables. Deep drafting must wait for the coordinator’s recorded review decision.
+This contract is `LANE_READY` for cross-lane planning after the Mark-correction package passed its independent recheck and coordinator completion check. This status grants no implementation, merge, production, or Factory-execution authority.
