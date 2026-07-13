@@ -2,11 +2,11 @@
 
 ## Status
 
-`BLOCKED — NO VISUAL COMPARISON PERFORMED`
+`LANE_BLOCKED — B-BLOCK-VISUAL; NO VISUAL COMPARISON PERFORMED`
 
 The original three visual-direction artifacts are unavailable in the Portal repository and workspace evidence supplied to PORTAL-B. PORTAL-B has not seen those artifacts, has not compared them, and does not claim that any direction satisfies the brief or accessibility requirements.
 
-This document does not invent replacement directions. It defines the evidence package, comparison rubric, and decision process to use when the original artifacts become available. Mark owns the final visual decision.
+This document does not invent replacement directions. It defines the evidence package, comparison rubric, and decision process to use if Mark provides the original artifacts or explicitly authorizes three new replacement directions. Mark owns both that authorization decision and the final visual decision.
 
 ## Evidence Required for Each Original Direction
 
@@ -69,7 +69,7 @@ No score, ranking, recommendation, or inferred winner is valid while these cells
 
 ## Decision Process
 
-The process below is `WP-8.3-8-9` plus `INFERENCE-UX`; the unresolved evidence and Mark decision remain `BLOCKING`.
+The process below is `WP-8.3-8-9` plus `INFERENCE-UX`; the unresolved evidence and Mark decision comprise the sole lane blocker, `B-BLOCK-VISUAL`.
 
 1. Coordinator supplies the original, versioned evidence package for all three directions.
 2. PORTAL-B records evidence without modifying the directions.
@@ -82,7 +82,7 @@ A composite is not automatically authorized: combining directions could create a
 
 ## Decision Requested from Mark
 
-Please provide or identify the original three artifacts and decide one of the following after evidence review:
+Please either provide/identify the original three artifacts or explicitly authorize three new replacement directions. After the authorized evidence set is available and compared, decide one of the following:
 
 - select one original direction;
 - request a specifically bounded revision with named conditions;

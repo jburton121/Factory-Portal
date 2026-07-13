@@ -2,11 +2,13 @@
 
 ## Status and Use
 
-- Status: `COMPLETE_DRAFT — STRUCTURE/BEHAVIOR ONLY`
+- Status: `COMPLETE_DRAFT — LANE_BLOCKED: B-BLOCK-VISUAL; STRUCTURE/BEHAVIOR ONLY`
 - Posture: `PLANNING_ONLY`
 - These Markdown wireframes are not production UI, visual directions, or evidence that the unavailable original designs were reviewed.
 - Reading/DOM order follows the numbered regions even when wide layouts place regions side by side.
 - Mark's final visual decision remains pending.
+
+`B-BLOCK-VISUAL` is the sole Lane B completion blocker. These wireframes do not resolve it; cross-lane schema/content reconciliation and future implementation evidence remain non-lane dependencies.
 
 ## Wireframe Trace Classification
 
@@ -17,12 +19,12 @@ These are structural `INFERENCE-UX` renderings of sourced rules, not new visual 
 | Shared shells | `WP-8.3-1-6`, `PB-HC-1`, `PB-HC-3-10` | Region placement/order is `INFERENCE-UX` |
 | Start/audience/mode | `WP-8.3-1`, `PB-HC-11-13` | Control grouping is `INFERENCE-UX` |
 | Greenfield gate/blocked | `PB-HC-4-6`, `PB-HC-11`, `WP-8.3-2` | Counts/card layout are `INFERENCE-UX` |
-| Single-repository gate | `PB-HC-7-12`, `SK-A-3`, `SK-AR-2/5` | Report-status controls are `BLOCKING` on Lane C schema |
+| Single-repository gate | `PB-HC-7-12`, `SK-A-3`, `SK-AR-2/5` | Report-status controls are an `INTEGRATION_DEPENDENCY` on Lane C schema |
 | Multi-repository gate | `PB-HC-13`, `SK-O-0.3` | Record/table mechanics are `INFERENCE-UX` |
 | Readiness | `PB-HC-3-6`, `WP-8.5` | Group layout is `INFERENCE-UX` |
 | Error/loading | `WP-8.3-2`, `W22` SC 3.3.1, 4.1.3 | Focus/announcement mechanics are `INFERENCE-UX` |
-| Stale source | `PB-HC-3`, `PB-HC-14-15`, `WP-8.3-2` | Final reason code is `BLOCKING` on Lane C |
-| Prompt/copy | `WP-8.3-7`, `PB-HC-7-10` | Final schema is `BLOCKING` on Lane C |
+| Stale source | `PB-HC-3`, `PB-HC-14-15`, `WP-8.3-2` | Final reason code is an `INTEGRATION_DEPENDENCY` on Lane C |
+| Prompt/copy | `WP-8.3-7`, `PB-HC-7-10` | Final schema is an `INTEGRATION_DEPENDENCY` on Lane C |
 | Recovery | `WP-8.3-2`, `PB-HC-3-6` | Retention/restoration is `INFERENCE-UX` |
 
 ## Shared Shell — 320 px
@@ -384,4 +386,4 @@ What will be rechecked
 - Do not put essential content only in tooltips, diagrams, placeholder text, or icons (`W22` SC 1.1.1, 1.3.1, 3.3.2).
 - Status changes follow `ACCESSIBILITY_VERIFICATION_PLAN.md` (`W22` SC 4.1.3).
 - Targets meet SC 2.5.8 or have criterion-level exception evidence (`W22`).
-- Contrast/focus are verified in every state after Mark selects a direction (`W22` SC 1.4.3, 1.4.11, 2.4.7; `BLOCKING` on visual evidence).
+- Contrast/focus are verified in every state after Mark selects a direction (`W22` SC 1.4.3, 1.4.11, 2.4.7; `B-BLOCK-VISUAL`).

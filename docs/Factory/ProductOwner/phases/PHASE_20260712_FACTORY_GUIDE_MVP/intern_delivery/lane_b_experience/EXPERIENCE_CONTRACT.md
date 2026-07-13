@@ -2,15 +2,19 @@
 
 ## Status and Authority
 
-- Status: `COMPLETE_DRAFT — REVIEW_REQUIRED`
+- Status: `COMPLETE_DRAFT — LANE_BLOCKED: B-BLOCK-VISUAL`
 - Execution posture: `PLANNING_ONLY`
 - Portal base reviewed: `9213bef7550bf2e3d9c6e94d157969ed791860d2`
 - Factory Starter Kit pin: `06646d789c82cff25cb0acd45372d85274d21750`
 - Authority: this is a non-production UX planning contract. It does not authorize implementation, a Factory run, or merge.
 
+## Authoritative Lane Blocker
+
+`HANDOFF.md > Blocking Issues` is the authoritative blocker list. `B-BLOCK-VISUAL` is the sole Lane B completion blocker: Mark has not yet provided the original three visual artifacts or explicitly authorized three new replacement directions, so no evidence-based three-direction comparison or final Mark decision can be recorded. The independent correction recheck and coordinator completion review passed. PORTAL-A/PORTAL-C reconciliation is a cross-lane integration dependency, and implementation/accessibility evidence is required before later conformance claims; neither is an additional Lane B completion blocker.
+
 ## Exact Trace Register
 
-Every normative rule carries one or more IDs from this register. `INFERENCE` identifies a proposed UX rule rather than sourced authority; `BLOCKING`/`NON_BLOCKING` identify unresolved decisions.
+Every normative rule carries one or more IDs from this register. `INFERENCE-UX` identifies a proposed UX rule rather than sourced authority. `B-BLOCK-VISUAL`, `INTEGRATION_DEPENDENCY`, `CONFORMANCE_DEPENDENCY`, `BLOCKING`, and `NON_BLOCKING` are explicit status/dependency classifications; they do not invent approval.
 
 | ID | Exact source and section |
 |---|---|
@@ -37,6 +41,9 @@ Every normative rule carries one or more IDs from this register. `INFERENCE` ide
 | `W22` | Normative [WCAG 2.2 Recommendation, 12 December 2024](https://www.w3.org/TR/2024/REC-WCAG22-20241212/) |
 | `INFERENCE-UX` | Proposed UX interpretation; requires coordinator/integration acceptance |
 | `BLOCKING` / `NON_BLOCKING` | Explicit unresolved status; no approval is inferred |
+| `B-BLOCK-VISUAL` | Sole Lane B completion blocker: no authorized three-direction evidence set and no final Mark visual decision; see `HANDOFF.md > Blocking Issues` and `VISUAL_DIRECTION_COMPARISON.md`. |
+| `INTEGRATION_DEPENDENCY` | Required cross-lane reconciliation that does not block Lane B planning completion. |
+| `CONFORMANCE_DEPENDENCY` | Future implementation/organizational evidence required before a conformance claim; does not block Lane B planning completion. |
 
 Range shorthands `PB-HC-3-10`, `PB-HC-4-10`, `PB-HC-7-12`, `PB-HC-11-13`, `PB-HC-12-13`, `WP-8.3-1-6`, `WP-8.3-4-6`, and `WP-8.3-4-7` mean the inclusive exact items named above; they are not blanket document citations.
 
@@ -123,11 +130,11 @@ No state may use color alone. A ready-looking icon, progress percentage, green s
 | EC-C04 | Clipboard failure yields associated error and full manual-selection fallback; `copied` requires actual success. | `WP-8.3-2`, `WP-8.3-7`, `INFERENCE-UX` |
 | EC-C05 | Copied feedback is visible/programmatic; focus remains unless deliberate error-summary focus occurs. | `W22` SC 2.4.3, 2.4.7, 4.1.3; `INFERENCE-UX` |
 | EC-C06 | `stale-source` prevents copy as its own top-level state; verified fallback preserves provenance/safety. | `WP-8.3-2`, `PB-HC-3-6`, `PB-HC-14-15` |
-| EC-C07 | PORTAL-C owns exact schema/report fields; UX cannot weaken them. | `SK-AR-2/5`, `BLOCKING` pending integration |
+| EC-C07 | PORTAL-C owns exact schema/report fields; UX cannot weaken them. | `SK-AR-2/5`, `INTEGRATION_DEPENDENCY` |
 
 ## Accessibility Baseline
 
-Lane B proposes WCAG 2.2 Level AA from the normative [W3C Recommendation dated 12 December 2024](https://www.w3.org/TR/2024/REC-WCAG22-20241212/) as the pinned verification baseline. The [latest WCAG 2.2 URL](https://www.w3.org/TR/WCAG22/) is convenience only and cannot silently change this contract. Organizational adoption remains `NON_BLOCKING` for planning and `BLOCKING` for a conformance claim. WAI Understanding/Technique pages are informative only. (`W22`, `NON_BLOCKING`)
+Lane B proposes WCAG 2.2 Level AA from the normative [W3C Recommendation dated 12 December 2024](https://www.w3.org/TR/2024/REC-WCAG22-20241212/) as the pinned verification baseline. The [latest WCAG 2.2 URL](https://www.w3.org/TR/WCAG22/) is convenience only and cannot silently change this contract. Organizational adoption is a `CONFORMANCE_DEPENDENCY` and does not block Lane B planning completion. WAI Understanding/Technique pages are informative only. (`W22`, `NON_BLOCKING`)
 
 ## False-Readiness Prevention
 
@@ -147,8 +154,7 @@ Production UI/code, framework selection, authentication, hosting, analytics, loc
 
 ## Open Decisions
 
-1. `BLOCKING`: original visual-direction artifacts and Mark's final visual decision are unavailable.
-2. `BLOCKING`: independent Red Team recheck after the recorded FAIL/corrections and coordinator completion review have not occurred.
-3. `BLOCKING`: PORTAL-A final gate language, role terms, and provenance fields.
-4. `BLOCKING`: PORTAL-C exact prompt schema, status codes, report fields, and stale-source mechanics.
-5. `NON_BLOCKING` for planning / `BLOCKING` for conformance: reviewer confirmation of WCAG 2.2 AA and any stricter policy.
+1. `B-BLOCK-VISUAL — BLOCKS_LANE`: the reviewable three-direction evidence set and Mark's final visual decision are unavailable.
+2. `INTEGRATION_DEPENDENCY — DOES_NOT_BLOCK_LANE`: reconcile PORTAL-A final gate language, role terms, and provenance fields.
+3. `INTEGRATION_DEPENDENCY — DOES_NOT_BLOCK_LANE`: reconcile PORTAL-C prompt schema, status codes, report fields, and stale-source mechanics.
+4. `CONFORMANCE_DEPENDENCY — DOES_NOT_BLOCK_LANE`: confirm WCAG 2.2 AA and any stricter policy before a conformance claim.

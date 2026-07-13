@@ -2,7 +2,7 @@
 
 ## Contract
 
-- Status: `COMPLETE_DRAFT — REVIEW_REQUIRED`
+- Status: `COMPLETE_DRAFT — LANE_BLOCKED: B-BLOCK-VISUAL`
 - Posture: `PLANNING_ONLY`
 - Representative verification widths are 320, 768, 1024, and 1440 CSS pixels (`WP-8.3-4-5`).
 - Widths are evidence viewports, not fixed device classes; state meaning, gates, source evidence, actions, reading order, and focus order remain equivalent. This equivalence rule implements the required responsive proof and false-readiness boundary (`WP-8.3-4-5`, `WP-8.5`, `INFERENCE-UX`).
@@ -108,6 +108,6 @@ For every `SV-*` row, record viewport, fixture, focus sequence/count, visible fo
 
 ## Open Dependencies
 
-- PORTAL-A gate volume/hierarchy remains `BLOCKING` for final layouts.
-- PORTAL-C prompt length, report records, and final reason codes remain `BLOCKING` for integrated fixtures.
-- Original visual evidence and Mark’s final visual decision remain `BLOCKING`.
+- PORTAL-A gate volume/hierarchy is an `INTEGRATION_DEPENDENCY`; it does not block Lane B planning completion.
+- PORTAL-C prompt length, report records, and final reason codes are an `INTEGRATION_DEPENDENCY`; they do not block Lane B planning completion.
+- `B-BLOCK-VISUAL` is the sole Lane B blocker: the three-direction evidence set and Mark's final visual decision remain unavailable.

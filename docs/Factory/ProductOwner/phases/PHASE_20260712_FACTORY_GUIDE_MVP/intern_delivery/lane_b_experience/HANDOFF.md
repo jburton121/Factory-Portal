@@ -58,10 +58,12 @@
 
 ## Blocking Issues
 
-1. The original three visual-direction artifacts are unavailable. No comparison or evidence-based recommendation can be completed.
-2. Mark's final visual decision is not recorded.
+`B-BLOCK-VISUAL` is the sole Lane B completion blocker. Its unresolved conditions are:
 
-The independent correction recheck and coordinator completion review passed. PORTAL-A gate/content/provenance fields and PORTAL-C prompt/report/state schemas remain explicit cross-lane integration dependencies, not additional Lane B completion defects.
+1. Mark has not provided the original three visual-direction artifacts or explicitly authorized three new replacement directions, so no reviewable three-direction evidence set exists.
+2. Without that comparison evidence, Mark's final visual decision cannot be recorded.
+
+The independent correction recheck and coordinator completion review passed. PORTAL-A gate/content/provenance fields and PORTAL-C prompt/report/state schemas remain explicit cross-lane integration dependencies, not additional Lane B completion defects. Accessibility implementation evidence and organizational baseline adoption are future conformance dependencies, not Lane B completion blockers.
 
 ## Non-Blocking Issues
 
@@ -89,7 +91,14 @@ The independent correction recheck and coordinator completion review passed. POR
 - `knowledge_lint`, `stage-lint`, and `pack-lint`: not run/not applicable; no Portal Factory run or stage exists.
 - Independent Red Team: initial `FAIL` received; all recorded corrections were applied.
 - Independent correction recheck: PASS — both residual trace/classification defects and the direct-format defect are resolved; all eight prior findings and regression checks passed.
-- Coordinator completion review: PASS for all available Lane B planning evidence. The lane remains `LANE_BLOCKED` solely because the unavailable original visual artifacts prevent the required comparison and Mark's final visual decision is not recorded.
+- Coordinator completion review: PASS for all available Lane B planning evidence. The lane remains `LANE_BLOCKED` solely because no authorized three-direction evidence set exists for comparison and Mark's final visual decision is not recorded.
+
+## Durable Review Evidence
+
+| Review ID | Review type | Reviewer/session identity | Date | Finding IDs | Correction commit | Recheck method and result | Evidence reference |
+|---|---|---|---|---|---|---|---|
+| `B-REV-RT-20260713` | Independent Red Team and correction recheck | Codex agent session `/root/portal_a_outline` | 2026-07-13 | `B-RT-001`–`B-RT-008` (the eight rows in **Independent Red Team Findings and Corrections**) | `da45e965eb3622e8bfebad5fcd132285a41a3cfc` | Re-ran exact trace-register use, 15 mode×audience rows, 32 state×viewport rows, 55 criterion/index links, lifecycle/state semantics, safe wrapping, dated WCAG authority, focus/restoration, direct format, required coverage, and path-boundary checks; `PASS` with zero residual finding. | This file: **Verification** and **Independent Red Team Findings and Corrections**; PR #12 at the correction commit. |
+| `B-REV-COORD-20260713` | Coordinator completion review | Codex coordinator session `/root` | 2026-07-13 | `B-RT-001`–`B-RT-008`; blocker `B-BLOCK-VISUAL` | `da45e965eb3622e8bfebad5fcd132285a41a3cfc` | Confirmed the independent `PASS`, exact eight-file boundary, available Lane B quality-bar coverage, and no unseen visual comparison; `ACCEPTED_WITH_B-BLOCK-VISUAL`. | This file: **Status**, **Blocking Issues**, **Verification**, and **Cross-Lane Dependencies**; `VISUAL_DIRECTION_COMPARISON.md`. |
 
 ## Independent Red Team Findings and Corrections
 
@@ -112,7 +121,7 @@ The independent correction recheck and coordinator completion review passed. POR
 
 ## Reviewer Decisions Requested
 
-1. Mark/coordinator: provide the original three visual artifacts or explicitly decide how to resolve their absence.
-2. Mark: record the final visual direction only after evidence-based comparison; no current selection is inferred.
+1. Mark/coordinator: provide the original three visual artifacts or explicitly authorize three new replacement directions.
+2. Mark: record the final visual direction only after the authorized three-direction evidence set is compared; no current selection is inferred.
 3. Mark/coordinator: confirm WCAG 2.2 AA and any stricter internal accessibility/touch-target policy.
 4. PORTAL-A/C integration: reconcile the cross-lane contracts above without weakening safety, accessibility, or source provenance.

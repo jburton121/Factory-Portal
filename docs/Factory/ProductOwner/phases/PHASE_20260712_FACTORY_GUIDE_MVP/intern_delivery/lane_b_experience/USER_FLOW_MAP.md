@@ -2,11 +2,11 @@
 
 ## Status and Sources
 
-- Status: `COMPLETE_DRAFT — REVIEW_REQUIRED`
+- Status: `COMPLETE_DRAFT — LANE_BLOCKED: B-BLOCK-VISUAL`
 - Execution posture: `PLANNING_ONLY`
 - Portal base: `9213bef7550bf2e3d9c6e94d157969ed791860d2`
 - Starter Kit: `06646d789c82cff25cb0acd45372d85274d21750`
-- Trace IDs resolve through `EXPERIENCE_CONTRACT.md > Exact Trace Register`; every normative row below has an exact trace or explicit `INFERENCE-UX`/`BLOCKING` status.
+- Trace IDs resolve through `EXPERIENCE_CONTRACT.md > Exact Trace Register`; every normative row below has an exact trace or explicit `INFERENCE-UX`, dependency, or blocker classification.
 
 ## Shared End-to-End Flow
 
@@ -55,7 +55,7 @@ Page/step/decision status is domain context, not a ninth top-level experience st
 | F60 | Why blocked? | Reason/check/evidence/owner/exact recovery | No bypass | `WP-8.3-2`, `PB-HC-3-6` |
 | F61 | What recovery? | Target action; preserve unaffected input; re-evaluate | Failure → `error` or `blocked`; source issue → FS0 | `WP-8.3-2`, `INFERENCE-UX` |
 | F70 | What is ready/unready/unresolved? | Separate sections; source/posture reminder | Never collapse unresolved into pass | `WP-8.3-2`, `WP-8.5` |
-| F80 | Which tool/OS? | Codex/Claude Code/Cursor; Windows/macOS | Unsupported → `blocked`; no fallback invention | `PB-HC-7-10`, `BLOCKING` on Lane C |
+| F80 | Which tool/OS? | Codex/Claude Code/Cursor; Windows/macOS | Unsupported → `blocked`; no fallback invention | `PB-HC-7-10`, `INTEGRATION_DEPENDENCY` on Lane C |
 | F90 | What target-path text? | OS-aware text example; browser limitation | Invalid form → `error`; existence remains local | `PB-HC-7-10` |
 | F100 | Does prompt match selections/source? | Full wrapping prompt, immutable source, safety summary | Source issue → FS0; missing non-source safety field → `blocked` | `PB-HC-3`, `PB-HC-14-15`, `WP-8.3-7` |
 | F110 | Copy exact prompt? | Explicit copy; full text; failure fallback | Failure → `error`; no false copied state | `WP-8.3-2`, `WP-8.3-7` |
@@ -90,7 +90,7 @@ B10 Explain browser/local-tool boundary
     └─ reviewed evidence complete → B80 readiness summary → F80/F100
 ```
 
-The local tool—not the browser—must inspect code, configuration, tests, CI/CD, build/deployment files, repository history, and documentation, then create/adapt an evidence-backed repo-local spine: `AGENTS.md`, Product Context, Project State, Architecture, Repository Map when relevant, Roadmap, Verification, and Changelog (`PB-HC-12`, `SK-A-3`, `SK-AR-2/5`). Report ingestion mechanics are `BLOCKING` pending PORTAL-C; the browser must never request a directory upload (`PB-HC-7-10`).
+The local tool—not the browser—must inspect code, configuration, tests, CI/CD, build/deployment files, repository history, and documentation, then create/adapt an evidence-backed repo-local spine: `AGENTS.md`, Product Context, Project State, Architecture, Repository Map when relevant, Roadmap, Verification, and Changelog (`PB-HC-12`, `SK-A-3`, `SK-AR-2/5`). Report ingestion mechanics are an `INTEGRATION_DEPENDENCY` on PORTAL-C; the browser must never request a directory upload (`PB-HC-7-10`).
 
 ### Multi-Repository Brownfield
 
@@ -136,9 +136,9 @@ All audiences traverse the same mode flow and gates. The overlay changes entry e
 
 | Provisional reason | Entry condition | Continuation | Recovery | Trace |
 |---|---|---|---|---|
-| `SOURCE_DRIFT` | Observed immutable version differs from expected pin | Normative guidance and copy unavailable | Show expected/observed values; refresh; re-evaluate dependent gates | `PB-HC-3`, `PB-HC-14-15`, `BLOCKING` on Lane C code name |
-| `SOURCE_URL_UNAVAILABLE` | Required source cannot be verified | No cached/current claim; copy unavailable | Retry or return safely; never silently use latest | `PB-HC-3`, `PB-HC-14-15`, `BLOCKING` on Lane C code name |
-| `SOURCE_FALLBACK_MISMATCH` | Embedded fallback differs from pin | Fallback is not authoritative | Restore matching pinned source/fallback; re-evaluate | `PB-HC-3`, `PB-HC-14-15`, `BLOCKING` on Lane C code name |
+| `SOURCE_DRIFT` | Observed immutable version differs from expected pin | Normative guidance and copy unavailable | Show expected/observed values; refresh; re-evaluate dependent gates | `PB-HC-3`, `PB-HC-14-15`, `INTEGRATION_DEPENDENCY` on Lane C code name |
+| `SOURCE_URL_UNAVAILABLE` | Required source cannot be verified | No cached/current claim; copy unavailable | Retry or return safely; never silently use latest | `PB-HC-3`, `PB-HC-14-15`, `INTEGRATION_DEPENDENCY` on Lane C code name |
+| `SOURCE_FALLBACK_MISMATCH` | Embedded fallback differs from pin | Fallback is not authoritative | Restore matching pinned source/fallback; re-evaluate | `PB-HC-3`, `PB-HC-14-15`, `INTEGRATION_DEPENDENCY` on Lane C code name |
 
 On entry, focus moves exactly once to the programmatically focusable stale-source heading, which is visibly focused and announced with the reason and unavailable action. Recovery or Back restores focus to the recovery trigger or next valid logical control after prerequisites are re-evaluated (`W22` SC 2.4.3, 2.4.7, 2.4.11; `INFERENCE-UX`).
 
@@ -183,6 +183,6 @@ These are `PB-HC-3-6`, `WP-8.3-2`, and `INFERENCE-UX` rules:
 
 ## Cross-Lane Contracts Pending
 
-- PORTAL-A: final entry-gate terminology, evidence categories, role responsibilities, help content, and provenance fields (`BLOCKING` for final copy/schema).
-- PORTAL-C: input/output schema, supported-tool/OS behavior, source reason codes, report shapes, clipboard fixtures, and deterministic readiness fields (`BLOCKING` for final integration).
-- Integration must map every UX state to one product rule and one verification hook before Lane B can be `LANE_READY` (`WP-8.5`).
+- PORTAL-A: final entry-gate terminology, evidence categories, role responsibilities, help content, and provenance fields (`INTEGRATION_DEPENDENCY`; does not block Lane B planning completion).
+- PORTAL-C: input/output schema, supported-tool/OS behavior, source reason codes, report shapes, clipboard fixtures, and deterministic readiness fields (`INTEGRATION_DEPENDENCY`; does not block Lane B planning completion).
+- Integration must map every UX state to one product rule and one verification hook before the integrated package can be accepted (`WP-8.5`); `B-BLOCK-VISUAL` remains the sole Lane B blocker.

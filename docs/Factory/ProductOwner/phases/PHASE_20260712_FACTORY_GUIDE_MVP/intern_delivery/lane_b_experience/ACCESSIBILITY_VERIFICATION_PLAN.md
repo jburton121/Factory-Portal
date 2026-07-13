@@ -2,9 +2,11 @@
 
 ## Status and Authority
 
-- Status: `COMPLETE_DRAFT — REVIEW_REQUIRED`
+- Status: `COMPLETE_DRAFT — LANE_BLOCKED: B-BLOCK-VISUAL`
 - Posture: `PLANNING_ONLY`
-- Proposed target: WCAG 2.2 Level AA; organizational adoption is `BLOCKING` before a conformance claim.
+- Proposed target: WCAG 2.2 Level AA; organizational adoption is `REQUIRED_BEFORE_CONFORMANCE_CLAIM` but does not block Lane B planning completion.
+
+The sole Lane B completion blocker is `B-BLOCK-VISUAL` as defined in `HANDOFF.md`. Independent correction recheck and coordinator completion review passed; implementation accessibility evidence remains future conformance evidence, not an additional lane blocker.
 
 The normative pin is [WCAG 2.2, W3C Recommendation 12 December 2024](https://www.w3.org/TR/2024/REC-WCAG22-20241212/) (`W22`). The [undated latest URL](https://www.w3.org/TR/WCAG22/) is convenience-only. WAI Understanding/Technique pages are informative, not normative: [Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard), [Bypass Blocks](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks), [Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible), [Focus Not Obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum), [Headings and Labels](https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels), [Errors](https://www.w3.org/WAI/WCAG22/Understanding/error-identification), [Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages), [Target Size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum), and [G141](https://www.w3.org/WAI/WCAG22/Techniques/general/G141).
 
@@ -74,4 +76,4 @@ Document review, advisory automated checks, manual keyboard completion, manual s
 
 ## Required Fixtures and Exit
 
-Required evidence covers all 15 mode × audience rows, all 32 state × width rows, errors, role/mode change, deep link, refresh, Back, long values, 2D equivalents, clipboard outcomes, source drift, and focus restoration. Accessibility verification remains incomplete until implementation evidence exists for every A11Y/AF rule, automated findings are manually triaged, keyboard/screen-reader checks pass, and the organization confirms its baseline. This plan is not a conformance claim. (`WP-8.5`, `BLOCKING`)
+Required evidence covers all 15 mode × audience rows, all 32 state × width rows, errors, role/mode change, deep link, refresh, Back, long values, 2D equivalents, clipboard outcomes, source drift, and focus restoration. Accessibility conformance verification remains incomplete until implementation evidence exists for every A11Y/AF rule, automated findings are manually triaged, keyboard/screen-reader checks pass, and the organization confirms its baseline. This plan is not a conformance claim, and those future implementation checks do not add a Lane B completion blocker. (`WP-8.5`, `CONFORMANCE_DEPENDENCY`)
