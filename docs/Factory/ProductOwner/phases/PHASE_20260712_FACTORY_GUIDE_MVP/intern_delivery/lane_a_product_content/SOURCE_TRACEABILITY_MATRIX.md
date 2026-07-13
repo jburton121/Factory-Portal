@@ -102,15 +102,17 @@ These mappings show where a Portal requirement must remain compatible with canon
 
 ## Inferences and Unresolved Items
 
-| Trace ID | Classification | Item | Effect |
-|---|---|---|---|
-| `A-INF-001` | `INFERENCE` | Use a common content entity model (`Area`, `Journey`, `Gate`, `Decision`, `SourceRef`, `Story`) to connect the seven artifacts. | Proposed for integration review; it does not select an implementation framework or storage design. |
-| `A-INF-002` | `INFERENCE` | Use the exact `GateResult` enum `NOT_READY_FOR_FACTORY`, `BLOCKED`, `REVIEW_REQUIRED`, `READY_FOR_BRIEF_REVIEW` and the separate `SourceStatus` enum `CURRENT`, `STALE_SOURCE`, `UNAVAILABLE`, `UNRESOLVED`. | PORTAL-B and PORTAL-C must validate visible behavior and machine-report semantics without merging the two enum domains. |
-| `A-INF-003` | `INFERENCE` | Use 3/5/8 relative sizing, assume 20 points of capacity per sprint, type dependencies, and use the proposed critical path/sprint exits for backlog feasibility review. | Planning-only capacity model requiring later authorized Factory/human re-planning if staffing, velocity, or scope differs. |
-| `A-NB-001` | `NON_BLOCKING` | Hosting, authentication, analytics, localization, and tenancy remain undecided and outside Lane A. | Excluded from stories and acceptance criteria. |
-| `A-BLOCK-001` | `BLOCKING` | Any claim said to originate in Eduardo's unavailable revision lacks reviewable evidence. | `BLOCKS_CLAIM`: do not include that claim unless another authoritative source supports it; the waiver applies only to lane progress. |
-| `A-BLOCK-002` | `BLOCKING` | `THEO_FEATURE_REVIEW.md` is absent. | `BLOCKS_PRODUCTION`: do not infer Theo approval; production and later Factory gates remain unchanged. |
-| `A-BLOCK-003` | `RESOLVED` | Independent Red Team correction recheck passed and coordinator completion review accepted the Lane A planning package. | Lane may be `LANE_READY` for cross-lane planning integration; this grants no merge, implementation, production, or Factory-execution authority. |
+`Classification` uses only the vocabulary defined above. `Status` is a separate lifecycle field with values `PROPOSED`, `OPEN`, or `RESOLVED`; lifecycle never changes the item's classification.
+
+| Trace ID | Classification | Status | Item | Effect |
+|---|---|---|---|---|
+| `A-INF-001` | `INFERENCE` | `PROPOSED` | Use a common content entity model (`Area`, `Journey`, `Gate`, `Decision`, `SourceRef`, `Story`) to connect the seven artifacts. | Proposed for integration review; it does not select an implementation framework or storage design. |
+| `A-INF-002` | `INFERENCE` | `PROPOSED` | Use the exact `GateResult` enum `NOT_READY_FOR_FACTORY`, `BLOCKED`, `REVIEW_REQUIRED`, `READY_FOR_BRIEF_REVIEW` and the separate `SourceStatus` enum `CURRENT`, `STALE_SOURCE`, `UNAVAILABLE`, `UNRESOLVED`. | PORTAL-B and PORTAL-C must validate visible behavior and machine-report semantics without merging the two enum domains. |
+| `A-INF-003` | `INFERENCE` | `PROPOSED` | Use 3/5/8 relative sizing, assume 20 points of capacity per sprint, type dependencies, and use the proposed critical path/sprint exits for backlog feasibility review. | Planning-only capacity model requiring later authorized Factory/human re-planning if staffing, velocity, or scope differs. |
+| `A-NB-001` | `NON_BLOCKING` | `OPEN` | Hosting, authentication, analytics, localization, and tenancy remain undecided and outside Lane A. | Excluded from stories and acceptance criteria. |
+| `A-BLOCK-001` | `BLOCKING` | `OPEN` | Any claim said to originate in Eduardo's unavailable revision lacks reviewable evidence. | `BLOCKS_CLAIM`: do not include that claim unless another authoritative source supports it; the waiver applies only to lane progress. |
+| `A-BLOCK-002` | `BLOCKING` | `OPEN` | `THEO_FEATURE_REVIEW.md` is absent. | `BLOCKS_PRODUCTION`: do not infer Theo approval; production and later Factory gates remain unchanged. |
+| `A-BLOCK-003` | `BLOCKING` | `RESOLVED` | Independent Red Team correction recheck passed and coordinator completion review accepted the Lane A planning package. | The former `BLOCKS_LANE` condition is discharged; Lane A may be `LANE_READY` for cross-lane planning integration without granting merge, implementation, production, or Factory-execution authority. |
 
 ## Coverage Audit
 

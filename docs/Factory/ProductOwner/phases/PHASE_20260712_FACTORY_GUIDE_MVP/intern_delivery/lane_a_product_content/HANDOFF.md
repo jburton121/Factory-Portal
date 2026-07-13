@@ -61,7 +61,7 @@ The seven content artifacts were corrected after the first independent Red Team 
 | `A-BLOCK-001` | `BLOCKS_CLAIM` | Any claim attributed only to Eduardo's unavailable revision remains unsupported. The planning waiver does not make that content known; exclude the claim unless another authoritative source supports it. |
 | `A-BLOCK-002` | `BLOCKS_PRODUCTION` | `THEO_FEATURE_REVIEW.md` is absent. No Theo approval, production gate, Factory execution, or implementation authority is inferred. This does not independently block corrected Lane A planning review. |
 
-No `BLOCKS_LANE` issue remains. `A-BLOCK-003` is resolved by the recorded passing independent recheck and coordinator acceptance.
+No open `BLOCKS_LANE` issue remains. `A-BLOCK-003` retains the valid `BLOCKING` classification and records `RESOLVED` separately as its lifecycle status after the passing independent recheck and coordinator acceptance.
 
 ## Non-Blocking Issues
 
@@ -236,6 +236,13 @@ This self-check did not satisfy the work packet's required independent Red Team 
 
 - Independent correction recheck: PASS — exact artifacts `7`, outside-lane paths `0`, format issues `0`, all story metadata `16/16`, sprint loads `18/18/16/18`, dependency-class issues `0`, trace `33/33` with zero orphaned/undefined IDs, coverage `27/27`, secret-pattern matches `0`, and all 22 normative claims with valid provenance/evidence.
 - Coordinator completion review: PASS — every Lane A required output and quality-bar item is present; `A-BLOCK-001` and `A-BLOCK-002` remain correctly limited to unsupported-source claims and production/execution authority, not Lane A planning completion.
+
+## Durable Review Evidence
+
+| Review ID | Review type | Reviewer/session identity | Date | Finding IDs | Correction commit | Recheck method and result | Evidence reference |
+|---|---|---|---|---|---|---|---|
+| `A-REV-RT-20260713` | Independent Red Team and correction recheck | Codex agent session `/root/portal_c_outline` | 2026-07-13 | `A-RT-001`–`A-RT-008` (the eight rows in **Independent Red Team Findings and Corrections**) | `730235755fc429be692e30512fac48d8ab63158e` | Re-ran the literal path/artifact, direct-format, backlog/dependency/sprint, trace, enum, 27-term coverage, secret-pattern, provenance, and stale-phrase checks documented above; `PASS` with zero residual finding. | This file: **Independent Red Team Findings and Corrections**, **Verification**, and **Independent correction recheck and coordinator completion**; PR #11 at the correction commit. |
+| `A-REV-COORD-20260713` | Coordinator completion review | Codex coordinator session `/root` | 2026-07-13 | `A-RT-001`–`A-RT-008`; lane gate `A-BLOCK-003` | `730235755fc429be692e30512fac48d8ab63158e` | Confirmed the independent `PASS`, all Lane A quality-bar items, exact allowed-path set, source pins, unresolved classifications, and planning-only authority boundary; `ACCEPTED_FOR_CROSS_LANE_PLANNING`. | This file: **Status**, **Blocking Issues**, **Verification**, and **Cross-Lane Dependencies**; `SOURCE_TRACEABILITY_MATRIX.md` status and `A-BLOCK-003`. |
 
 ## Cross-Lane Dependencies
 
