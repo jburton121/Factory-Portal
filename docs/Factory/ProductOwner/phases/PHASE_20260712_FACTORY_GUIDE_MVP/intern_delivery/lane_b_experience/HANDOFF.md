@@ -81,7 +81,7 @@ The independent correction recheck and coordinator completion review passed. POR
 - Exact artifact count: PASS — exactly the eight required files exist in the Lane B directory.
 - Changed-path check: PASS — eight changed entries, all inside the Lane B write boundary; no other path changed.
 - Required-coverage scan: PASS — all three modes, five audiences, eight required states, four widths, accessibility topics, safe copy, trust boundary, and `PLANNING_ONLY` are represented.
-- Per-rule source-tag resolution: PASS — all 32 unique source/status tag forms resolve in the exact trace register; no blanket `PB`/`WP`/`SK` authority remains.
+- Per-rule source-tag resolution: PASS — all 35 unique source/status/dependency forms resolve in the exact trace register; registered `35`, used `35`, unresolved `0`, unused `0`; no blanket `PB`/`WP`/`SK` authority remains.
 - Mode × audience matrix: PASS — 15 rows, 15 unique IDs, 15 unique mode/audience pairs, zero missing pairs.
 - State × width matrix: PASS — 32 rows, 32 unique IDs, 32 unique state/width pairs, zero missing pairs.
 - State-boundary scan: PASS — source-integrity failures route only to independent `stale-source`; `blocked` is limited to non-source evidence/authority/boundary failures.
@@ -99,19 +99,20 @@ The independent correction recheck and coordinator completion review passed. POR
 |---|---|---|---|---|---|---|---|
 | `B-REV-RT-20260713` | Independent Red Team and correction recheck | Codex agent session `/root/portal_a_outline` | 2026-07-13 | `B-RT-001`–`B-RT-008` (the eight rows in **Independent Red Team Findings and Corrections**) | `da45e965eb3622e8bfebad5fcd132285a41a3cfc` | Re-ran exact trace-register use, 15 mode×audience rows, 32 state×viewport rows, 55 criterion/index links, lifecycle/state semantics, safe wrapping, dated WCAG authority, focus/restoration, direct format, required coverage, and path-boundary checks; `PASS` with zero residual finding. | This file: **Verification** and **Independent Red Team Findings and Corrections**; PR #12 at the correction commit. |
 | `B-REV-COORD-20260713` | Coordinator completion review | Codex coordinator session `/root` | 2026-07-13 | `B-RT-001`–`B-RT-008`; blocker `B-BLOCK-VISUAL` | `da45e965eb3622e8bfebad5fcd132285a41a3cfc` | Confirmed the independent `PASS`, exact eight-file boundary, available Lane B quality-bar coverage, and no unseen visual comparison; `ACCEPTED_WITH_B-BLOCK-VISUAL`. | This file: **Status**, **Blocking Issues**, **Verification**, and **Cross-Lane Dependencies**; `VISUAL_DIRECTION_COMPARISON.md`. |
+| `B-REV-MARK-20260713-01` | Mark correction batch and independent recheck | Mark review message supplied by Jack to coordinator session `/root`; independent recheck by Codex agent session `/root/portal_a_outline` | 2026-07-13 | `MARK-B-003`, `MARK-ALL-006`; residual record findings `B-RC-001`, `B-RC-002` | `1628a458c97a3c76b56cd6b178fe13450513e812` | Rechecked all eight status/blocker statements, 15/32/55 matrices, expanded trace/status set, visual authority, review evidence, path boundary, and format. Substance of `MARK-B-003` passed; result `CHANGES_REQUIRED` because the current Mark batch was not yet recorded and the trace/status count remained 32 instead of 35. | This durable row records the supplied Mark review without claiming a GitHub review thread; this file at the next correction commit, **Verification**, and the independently reported residuals. |
 
 ## Independent Red Team Findings and Corrections
 
 | Finding | Correction made | Recheck status |
 |---|---|---|
-| 1. Normative rules used broad/blanket citations. | Added the exact trace register, per-rule contract traces, per-criterion UX trace index, and explicit `INFERENCE-UX`/`BLOCKING`/`NON_BLOCKING` classifications. | `PASS` |
-| 2. Five audience overlays did not demonstrate all 3 modes × 5 audiences. | Added `MA-01`–`MA-15` with entry emphasis, gate owner, blocked recovery, help, expected evidence, and trace for every combination. | `PASS` |
-| 3. State/width coverage did not prove all 8 × 4 combinations. | Added 32 unique `SV-*` rows with focus, announcement, keyboard, overflow, recovery, and trace evidence fields. | `PASS` |
-| 4. Stale-source semantics conflicted with blocked fixtures. | Made `stale-source` an independent top-level state, restricted `blocked` to non-source failures, and added source-reason/recovery mapping. | `PASS`; Lane C mapping remains an integration task |
-| 5. Page/step/decision entities lacked formal lifecycle/status/verification. | Added identity, lifecycle/status, and verification hooks without creating extra top-level experience states. | `PASS` |
-| 6. Long prompt/path/URL/hash behavior was incomplete. | Required safe wrapping without value mutation; horizontal scroll is only for genuinely 2D content with a readable equivalent. | `PASS` |
-| 7. Accessibility authority was not pinned precisely. | Pinned normative rules to WCAG 2.2 Recommendation 2024-12-12; latest is convenience-only; Understanding/Technique pages are informative. | `PASS`; organizational adoption remains non-blocking |
-| 8. Context-change focus behavior was underspecified. | Required a focusable destination, exactly-once move, visible/unobscured focus, no duplicate announcement, and logical recovery/Back restoration. | `PASS` |
+| `B-RT-001` — Normative rules used broad/blanket citations. | Added the exact trace register, per-rule contract traces, per-criterion UX trace index, and explicit `INFERENCE-UX`/`BLOCKING`/`NON_BLOCKING` classifications. | `PASS` |
+| `B-RT-002` — Five audience overlays did not demonstrate all 3 modes × 5 audiences. | Added `MA-01`–`MA-15` with entry emphasis, gate owner, blocked recovery, help, expected evidence, and trace for every combination. | `PASS` |
+| `B-RT-003` — State/width coverage did not prove all 8 × 4 combinations. | Added 32 unique `SV-*` rows with focus, announcement, keyboard, overflow, recovery, and trace evidence fields. | `PASS` |
+| `B-RT-004` — Stale-source semantics conflicted with blocked fixtures. | Made `stale-source` an independent top-level state, restricted `blocked` to non-source failures, and added source-reason/recovery mapping. | `PASS`; Lane C mapping remains an integration task |
+| `B-RT-005` — Page/step/decision entities lacked formal lifecycle/status/verification. | Added identity, lifecycle/status, and verification hooks without creating extra top-level experience states. | `PASS` |
+| `B-RT-006` — Long prompt/path/URL/hash behavior was incomplete. | Required safe wrapping without value mutation; horizontal scroll is only for genuinely 2D content with a readable equivalent. | `PASS` |
+| `B-RT-007` — Accessibility authority was not pinned precisely. | Pinned normative rules to WCAG 2.2 Recommendation 2024-12-12; latest is convenience-only; Understanding/Technique pages are informative. | `PASS`; organizational adoption remains non-blocking |
+| `B-RT-008` — Context-change focus behavior was underspecified. | Required a focusable destination, exactly-once move, visible/unobscured focus, no duplicate announcement, and logical recovery/Back restoration. | `PASS` |
 
 ## Cross-Lane Dependencies
 
