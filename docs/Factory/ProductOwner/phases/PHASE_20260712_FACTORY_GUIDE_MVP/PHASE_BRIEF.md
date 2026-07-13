@@ -1,5 +1,8 @@
 # Phase Brief — Factory Guide MVP
 
+> **Document status:** `WORKING_DRAFT — NON_CANONICAL`
+> **Reconciliation status:** Eduardo's revised source brief is not available in the repository or workspace. This draft must not be treated as canonical or sponsor-approved until it is reconciled and approval is recorded.
+
 > **Author:** Jack Burton
 > **Human sponsor:** Eduardo — default recorded by the work packet; confirmation pending
 > **Date:** 2026-07-12
@@ -12,16 +15,16 @@
 
 ## Phase Goal
 
-Prepare a reviewable MVP definition for an internal-first Factory Portal that helps first-time users understand Factory and begin safe adoption without needing to learn the complete Factory stage vocabulary first.
+Deliver an internal-first Factory Portal MVP that helps first-time users understand Factory and begin safe adoption without needing to learn the complete Factory stage vocabulary first.
 
 The Portal should guide users through the decisions and context required for:
 1. a new greenfield project;
 2. an existing single-repository project;
 3. an existing multi-repository product.
 
-By the end of this phase, the product, content, user experience, responsive behavior, accessibility expectations, scaffolding contract, safety boundaries, fixtures, and verification strategy should be sufficiently defined for formal human review and, if authorized later, bounded Factory planning.
+By the end of the full phase, authorized work should produce a usable internal MVP whose product content, responsive experience, accessibility behavior, scaffolding boundary, safety controls, fixtures, and verification evidence satisfy the approved Factory plan.
 
-This phase does not authorize production implementation.
+The current intern assignment and three proposed lanes prepare the planning contracts for that delivery. They remain `PLANNING_ONLY` and do not authorize production implementation.
 
 ## Current State
 
@@ -290,7 +293,8 @@ The process must halt when a material repository or ownership boundary remains u
 
 ## Review and Approval Status
 
-- **Phase Brief status:** DRAFT
+- **Phase Brief status:** WORKING_DRAFT — NON_CANONICAL
+- **Eduardo source reconciliation:** BLOCKED — revised source brief not available
 - **Human sponsor approval:** NOT YET RECORDED
 - **Theo feature review:** PENDING
 - **Mark lane-setup review:** PENDING
@@ -302,24 +306,20 @@ The absence of a completed Theo feature review does not authorize the team to in
 
 ## Success Looks Like
 
-After this phase completes, the human sponsor should be able to:
+After the full phase completes, intended users should be able to:
 
-1. Review a source-backed definition of the Factory Portal MVP.
+1. Use a source-backed internal Factory Portal MVP to understand why Factory exists and identify the next required decision.
 
-2. Understand the Portal journeys for Product Owners, technical leads, QA leads, stakeholders, and non-technical operators.
+2. Follow role-appropriate journeys for Product Owners, technical leads, QA leads, stakeholders, and non-technical operators without changing the underlying Factory process.
 
-3. Review explicit entry gates for greenfield, brownfield, and multi-repository adoption.
+3. Complete or be visibly blocked by explicit entry gates for greenfield, brownfield, and multi-repository adoption.
 
-4. Review responsive and accessibility behavior for critical user flows.
+4. Use critical flows at supported mobile and desktop widths with the approved accessibility behavior.
 
-5. Review a deterministic and fail-closed contract for generating local AI coding-tool launch prompts.
+5. Generate a deterministic, fail-closed launch prompt for a supported local AI coding tool without giving the browser local-directory access.
 
-6. Trace every normative Portal requirement to a canonical source or an explicit unresolved decision.
+6. Trace normative Portal guidance to a canonical immutable source or an explicit unresolved status.
 
-7. Review security, privacy, overwrite, source-drift, and false-readiness protections.
+7. Receive clear protection and recovery behavior for security, privacy, overwrite, source drift, and false readiness risks.
 
-8. Understand all blocking and non-blocking cross-lane decisions.
-
-9. Review a bounded four-sprint implementation proposal.
-
-10. Decide whether the project is ready to enter the formal Factory planning process.
+The human sponsor and reviewer should be able to inspect the evidence, understand remaining risk, and decide whether each authorized sprint outcome satisfies the approved plan.
