@@ -17,6 +17,7 @@ This record reflects the repository and workspace state verified on 2026-07-13 a
 | Current reviewed correction base | `a7b5fad2d327518c4e6eecebad2ab2c02cea8746` |
 | Base provenance | Merge commit for PR #5 |
 | Correction branch | `codex/factory-portal-review-corrections` |
+| Draft correction PR | `https://github.com/jburton121/Factory-Portal/pull/6` |
 | Proposed lane base | Exact `main` merge SHA produced by the Mark-approved correction PR; not known until that PR is merged |
 | Canonical process repository | `https://github.com/EduardoRemedios/factory-starter-kit.git` |
 | Pinned process commit | `06646d789c82cff25cb0acd45372d85274d21750` |
@@ -30,7 +31,7 @@ This record reflects the repository and workspace state verified on 2026-07-13 a
 - Mark reviewed the repository after that merge and requested a new correction PR.
 - Every future PR must remain draft until Mark reviews it.
 - The repository owner must not merge the correction PR or any lane PR without Mark's recorded authorization.
-- The correction branch must be published only through a draft PR; its link is recorded after GitHub creates it.
+- Draft correction PR #6 is open for Mark's review and must not be merged without his recorded authorization.
 
 ## Local Workspace State
 

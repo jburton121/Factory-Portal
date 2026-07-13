@@ -8,6 +8,7 @@
 - Refreshed repository, issue, PR, worktree, and lane-launch state.
 - Changed the proposed lane base to the future Mark-approved correction-PR merge commit.
 - Marked the Phase Brief non-canonical pending Eduardo's revised source brief and sponsor approval.
+- Opened draft correction PR #6 for Mark's review.
 - Kept all work `PLANNING_ONLY`; no lane launch or production implementation occurred.
 
 ## 2026-07-12 — Initial planning setup

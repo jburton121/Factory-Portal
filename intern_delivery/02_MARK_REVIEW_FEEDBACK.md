@@ -28,5 +28,6 @@
 | Full Eduardo source reconciliation | `BLOCKING` — revised source brief not available locally or in GitHub |
 | Portal `AGENTS.md` and context spine | Addressed in correction branch |
 | Issue #1–#4 live updates | Addressed on GitHub on 2026-07-13 |
-| Mark review of correction PR | Pending |
+| Draft correction PR | Open as PR #6 |
+| Mark review of correction PR | Pending on PR #6 |
 | Lane launch | Prohibited |

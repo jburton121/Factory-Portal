@@ -8,7 +8,7 @@
 - Execution posture: `PLANNING_ONLY`
 - Repository default branch: `main`
 - Reviewed correction base: `a7b5fad2d327518c4e6eecebad2ab2c02cea8746`
-- Current activity: Mark-requested setup corrections
+- Current activity: draft correction PR #6 awaiting Mark's review
 - Lane launch: blocked
 - Production implementation: not authorized
 - Factory run: not initialized
