@@ -4,19 +4,19 @@
 
 `PROPOSED_FOR_REVIEW — DO_NOT_LAUNCH`
 
-All lanes remain `PLANNING_ONLY`. Create no branch, worktree, issue, pull request, Factory run, or agent session until the target repository, base branch, canonical phase sources, and source version are confirmed and the mandatory context read is complete.
+All lanes remain `PLANNING_ONLY`. The target repository, default branch, base commit, canonical process repository, immutable process commit, and completed draft Phase Brief are confirmed. Human sponsor confirmation remains pending; `THEO_FEATURE_REVIEW.md` is explicitly deferred and no approval is inferred. Create no branch, worktree, issue, pull request, Factory run, or agent session until required pre-launch context is available and Mark reviews this setup.
 
 ## Shared Setup
 
-After confirmation, use the target repository's naming conventions. If none conflict, propose:
+The Portal repository has no `AGENTS.md` or other naming convention at current HEAD. Unless Mark directs otherwise, create every lane from Portal `main` at reviewed base commit `3b463851754ed61e31f565c11d6b7a9364204dce` using:
 
 | Lane | Branch | Worktree sibling | Owned deliverable path |
 |---|---|---|---|
-| PORTAL-A | `codex/factory-portal-lane-a-content` | `../factory-portal-a` | `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_a_product_content/` |
-| PORTAL-B | `codex/factory-portal-lane-b-experience` | `../factory-portal-b` | `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_b_experience/` |
-| PORTAL-C | `codex/factory-portal-lane-c-scaffolding` | `../factory-portal-c` | `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_c_scaffolding/` |
+| PORTAL-A | `codex/factory-portal-lane-a-content` | `N:\Factory-Portal-WorkSpace\factory-portal-a` | `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_a_product_content/` |
+| PORTAL-B | `codex/factory-portal-lane-b-experience` | `N:\Factory-Portal-WorkSpace\factory-portal-b` | `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_b_experience/` |
+| PORTAL-C | `codex/factory-portal-lane-c-scaffolding` | `N:\Factory-Portal-WorkSpace\factory-portal-c` | `docs/Factory/ProductOwner/phases/PHASE_20260712_FACTORY_GUIDE_MVP/intern_delivery/lane_c_scaffolding/` |
 
-Create each branch from the same reviewed base commit. Shared canonical files and `intern_delivery/integration/` remain integration-owned. Each lane gets a child issue linked to one parent issue and an early draft PR only after repository confirmation.
+Shared canonical files and `intern_delivery/integration/` remain integration-owned. Each lane gets a child issue linked to one parent issue and an early draft PR only after setup approval and lane launch. If Portal `main` moves before launch, re-check the new base and update this proposal rather than silently using another commit.
 
 ## Common Allowed and Forbidden Scope
 
@@ -90,12 +90,12 @@ Forbidden in every lane:
 
 Approve or amend:
 
-1. Target repository URL/local path and base branch.
-2. Canonical phase-source presence and immutable Factory Starter Kit version.
+1. Confirm Portal `main` at `3b463851754ed61e31f565c11d6b7a9364204dce` as the proposed common base.
+2. Confirm or amend the completed Phase Brief and later provide Theo's feature review before the applicable launch gate. Factory Starter Kit source is pinned to `06646d789c82cff25cb0acd45372d85274d21750`.
 3. Branch/worktree names and lane-owned paths.
 4. Parent/child GitHub issue structure and reviewer assignment.
 5. The three launch prompts above.
 6. Whether original visual-direction artifacts exist for PORTAL-B.
-7. Whether any repository `AGENTS.md` or conventions change these boundaries.
+7. Whether Mark wants a Portal `AGENTS.md` or another repository convention established separately before lane launch; none exists at current HEAD.
 
 Only after approval: repeat context preflight, update `00_CONTEXT_CONFIRMATION.md`, create issues and isolated worktrees, launch the lanes, and review each first outline before deeper generation.
